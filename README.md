@@ -1,13 +1,15 @@
-# Lost Planet SH Demastered 1.0.0
+# Lost Planet for SH Demastered 1.0.0
 
-An unofficial English translation and preservation project for *Lost Planet for SH*, the SH-03A Japanese mobile game. This release includes a Windows patcher, not the original game. You supply your own unmodified SH-03A **1.00.00** game files.
+An unofficial English translation and preservation project for *Lost Planet for SH*, the SH-03A Japanese mobile game preserved by the amazing community at [Keitai Archive](https://keitaiarchive.org). This release includes a Windows patcher, not the original game. You supply your own unmodified SH-03A **1.00.00** game files.
 
-## What the Windows port includes
 
-- A standalone 64-bit Windows C++ game with the 36-mission campaign, English text and artwork, and the Demastered title screen. The patched Windows game needs neither Java nor OpenDoJa.
-- Two-player split-screen **Campaign Co-op** and **Points Duel** on one PC without a server. Use a keyboard and controller, or two controllers. Direct-IP online co-op and Points Duel are separate, with one player per PC.
-- A 30 Hz gameplay simulation with separate presentation settings up to 144 FPS or Unlimited. The original-phone preset includes lower presentation rates, portrait and landscape layouts, and phone-style graphics. Advanced options include resolution, scaling, antialiasing, FOV, and texture packs.
-- Keyboard and controller remapping, vibration, separate player profiles, supported mission unlock and rank import, and in-game testing and diagnostics. Controller defaults: Cross/A interacts or confirms, Circle/B goes back, Options/Menu pauses, and R2/RT fires.
+## Quickstart:
+
+1. Download, extract, and run the latest patcher from the [Releases](https://github.com/Etokapa/Lost-Planet-for-SH-English-Translation-Patch/releases) page.
+2. The patcher requires three files, which are available via [Keitai World Launcher](https://keitaiarchive.org/downloads.html) or [Keitai Archive: i-appli (DoCoMo i-mode)](https://archive.org/details/keitai-archive-i-appli)
+ - Keitai World Launcher: Download and install KWL, and download `Lost_Planet_for_SH_-_SH-03A_Version`.
+3. Open the patcher and select the `.jar`, `.jam`, and `.sp` file.
+4. Select to build the DoJa version (meant for keitai phones), Windows version (Recommended), or both.
 
 ## Use the patcher
 
@@ -23,3 +25,10 @@ For local multiplayer, choose **Multiplayer → Local Play** and assign both sea
 Preservation keeps the original multiplayer menus but does not provide an online service. Real-handset launch and public Internet multiplayer were not verified for 1.0.0. Windows uses a software synth and substitutes cues for effects that depend on phone ROM samples, so audio differs from the original. The previous Java-based Native client is not a public output.
 
 For contributor setup, see [BUILDING.md](BUILDING.md). See [THIRD-PARTY.md](THIRD-PARTY.md) for bundled components.
+
+## What the Windows port includes
+
+- A standalone 64-bit Windows C++ game with the full campaign, English text and artwork. The patched Windows game needs neither Java nor OpenDoJa.
+- Two-player split-screen **Campaign Co-op** and **Points Duel** on one PC without a server. Use a keyboard and controller, or two controllers. Direct-IP online co-op and Points Duel are separate, with one player per PC.
+- A 30 Hz gameplay simulation with separate presentation settings up to 144 FPS or Unlimited. The original-phone preset includes lower presentation rates, portrait and landscape layouts, and phone-style graphics. Advanced options include resolution, scaling, antialiasing, FOV, and texture packs.
+- Keyboard and controller remapping, vibration, separate player profiles, supported mission unlock and rank import, and in-game testing and diagnostics. Controller defaults: Cross/A interacts or confirms, Circle/B goes back, Options/Menu pauses, and R2/RT fires.
