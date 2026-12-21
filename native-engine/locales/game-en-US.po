@@ -1,0 +1,303 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Lost Planet SH native-only game text\n"
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# Optional Windows-only overrides, applied after Localization/en-US.po.
+# Copy an entry's msgctxt and msgid from that catalog and provide msgstr here.
+# Existing TXT line / MDT event number + ordinal keys are unchanged.
+# This file is never read by the preservation repacker. Unrestricted UTF-8
+# and native visual line breaks can be used without changing CP932 resources.
+
+# The preservation resource is bilingual: records 141 onward describe
+# the original phone's online service. Translate by record because the
+# Windows reader paginates differently by orientation.
+
+msgctxt "txt:help.jar/help.txt:line:141"
+msgid "ONLINE対戦について"
+msgstr "Online Battles"
+
+msgctxt "txt:help.jar/help.txt:line:142"
+msgid "データポストの起動や、AKを倒して"
+msgstr "Activate Data Posts or defeat Akrid"
+
+msgctxt "txt:help.jar/help.txt:line:143"
+msgid "ポイントを獲得し、相手プレイヤー"
+msgstr "to earn points. The player who"
+
+msgctxt "txt:help.jar/help.txt:line:144"
+msgid "（ライバル）より多くのポイントを"
+msgstr "collects more points than their"
+
+msgctxt "txt:help.jar/help.txt:line:145"
+msgid "集めた方が勝利者となります。"
+msgstr "rival wins."
+
+msgctxt "txt:help.jar/help.txt:line:146"
+msgid "グレネード使うと、ライバルを爆風"
+msgstr "Use grenades to catch your rival"
+
+msgctxt "txt:help.jar/help.txt:line:147"
+msgid "に巻き込んで倒すことが出来ます。"
+msgstr "in the blast and take them down."
+
+msgctxt "txt:help.jar/help.txt:line:151"
+msgid "フリーマッチングについて"
+msgstr "Free Matching"
+
+msgctxt "txt:help.jar/help.txt:line:152"
+msgid "リアルタイムで相手を探しているユ"
+msgstr "If no one is searching for a match"
+
+msgctxt "txt:help.jar/help.txt:line:153"
+msgid "ーザーが見つからない場合は、「対"
+msgstr "in real time, the game checks the"
+
+msgctxt "txt:help.jar/help.txt:line:154"
+msgid "戦待ち受け」で登録したユーザーの"
+msgstr "Battle Standby list and matches you"
+
+msgctxt "txt:help.jar/help.txt:line:155"
+msgid "うち早いものからマッチングをしま"
+msgstr "with the player who registered"
+
+msgctxt "txt:help.jar/help.txt:line:156"
+msgid "す。"
+msgstr "earliest."
+
+msgctxt "txt:help.jar/help.txt:line:157"
+msgid "※状況によって対戦相手をCPUに切"
+msgstr "Depending on availability, a CPU"
+
+msgctxt "txt:help.jar/help.txt:line:158"
+msgid "り替えることがあります。"
+msgstr "opponent may take their place."
+
+msgctxt "txt:help.jar/help.txt:line:161"
+msgid "iアプリコールについて"
+msgstr "i-appli Call"
+
+msgctxt "txt:help.jar/help.txt:line:162"
+msgid "友達を誘うことが出来ます。"
+msgstr "Invite a friend to play."
+
+msgctxt "txt:help.jar/help.txt:line:163"
+msgid "相手がアプリを持っていれば、ゲー"
+msgstr "If they already have the app,"
+
+msgctxt "txt:help.jar/help.txt:line:164"
+msgid "ムが立ち上がりマッチングを行いま"
+msgstr "their game opens and begins"
+
+msgctxt "txt:help.jar/help.txt:line:165"
+msgid "す。"
+msgstr "matchmaking."
+
+msgctxt "txt:help.jar/help.txt:line:166"
+msgid "相手がアプリを持っていない場合、"
+msgstr "If they do not have the app,"
+
+msgctxt "txt:help.jar/help.txt:line:167"
+msgid "相手にダウンロードを促します。"
+msgstr "they are prompted to download it."
+
+msgctxt "txt:help.jar/help.txt:line:168"
+msgid "※マッチング待ち時間は、トレーニ"
+msgstr "You can play Training while"
+
+msgctxt "txt:help.jar/help.txt:line:169"
+msgid "ングを遊ぶことが出来ます。"
+msgstr "waiting for a match."
+
+msgctxt "txt:help.jar/help.txt:line:171"
+msgid "対戦待ち受け登録について"
+msgstr "Battle Standby Registration"
+
+msgctxt "txt:help.jar/help.txt:line:172"
+msgid "待ち受け中であることを登録して、"
+msgstr "Register as available for a match."
+
+msgctxt "txt:help.jar/help.txt:line:173"
+msgid "優先してマッチングを受けることが"
+msgstr "This gives you priority when"
+
+msgctxt "txt:help.jar/help.txt:line:174"
+msgid "可能です。"
+msgstr "the game looks for opponents."
+
+msgctxt "txt:help.jar/help.txt:line:181"
+msgid "対戦時のポイント取得方法１"
+msgstr "Scoring in Battles (1)"
+
+msgctxt "txt:help.jar/help.txt:line:182"
+msgid "ﾗｲﾊﾞﾙ撃破　　　 ：+300"
+msgstr "Defeat your rival: +300 points"
+
+msgctxt "txt:help.jar/help.txt:line:183"
+msgid "　　　　　　　　ﾃﾞｰﾀﾎﾟｽﾄ1つ獲得"
+msgstr "and take one of their Data Posts."
+
+msgctxt "txt:help.jar/help.txt:line:184"
+msgid "AKなどの敵撃破　：+20～"
+msgstr "Defeat Akrid and other enemies: +20 or more."
+
+msgctxt "txt:help.jar/help.txt:line:185"
+msgid "ｻｲｸﾛﾌﾟｽ撃破　　 ：+10"
+msgstr "Defeat a Cyclops: +10."
+
+msgctxt "txt:help.jar/help.txt:line:186"
+msgid "※ﾃﾞｰﾀﾎﾟｽﾄを守るｻｲｸﾛﾌﾟｽを全撃破"
+msgstr "Defeat every Cyclops guarding a"
+
+msgctxt "txt:help.jar/help.txt:line:187"
+msgid "でﾃﾞｰﾀﾎﾟｽﾄの起動が可能。"
+msgstr "Data Post before activating it."
+
+msgctxt "txt:help.jar/help.txt:line:188"
+msgid "ﾃﾞｰﾀﾎﾟｽﾄ起動　　：+250～"
+msgstr "Activate a Data Post: +250 or more."
+
+msgctxt "txt:help.jar/help.txt:line:189"
+msgid "ﾃﾞｰﾀﾎﾟｽﾄ奪われる：-250～"
+msgstr "Lose a Data Post: -250 or more."
+
+msgctxt "txt:help.jar/help.txt:line:191"
+msgid "対戦時のポイント取得方法２"
+msgstr "Scoring in Battles (2)"
+
+msgctxt "txt:help.jar/help.txt:line:192"
+msgid "ダメージを受けずに連続でライバル"
+msgstr "Defeat enemies in succession"
+
+msgctxt "txt:help.jar/help.txt:line:193"
+msgid "を含む敵を撃破するとコンボが発生"
+msgstr "without taking damage to build"
+
+msgctxt "txt:help.jar/help.txt:line:194"
+msgid "し、通常ポイントにボーナスが加わ"
+msgstr "a combo. Rival defeats count too."
+
+msgctxt "txt:help.jar/help.txt:line:195"
+msgid "ります。"
+msgstr "Combos add bonus points."
+
+msgctxt "txt:help.jar/help.txt:line:201"
+msgid "レーダーについて"
+msgstr "Radar"
+
+msgctxt "txt:help.jar/help.txt:line:202"
+msgid "プレイヤーとライバル：▲"
+msgstr "Player and rival: triangle."
+
+msgctxt "txt:help.jar/help.txt:line:203"
+msgid "データポスト　　　　：●（大）"
+msgstr "Data Post: large dot."
+
+msgctxt "txt:help.jar/help.txt:line:204"
+msgid "AKなどのキャラクタ　：●"
+msgstr "Akrid and other characters: dot."
+
+msgctxt "txt:help.jar/help.txt:line:206"
+msgid "色は下記の通りです。"
+msgstr "Radar colors:"
+
+msgctxt "txt:help.jar/help.txt:line:207"
+msgid "プレイヤー陣営　　　：青"
+msgstr "Player's side: blue."
+
+msgctxt "txt:help.jar/help.txt:line:208"
+msgid "ライバル陣営　　　　：赤"
+msgstr "Rival's side: red."
+
+msgctxt "txt:help.jar/help.txt:line:209"
+msgid "中立陣営　　　　　　：白"
+msgstr "Neutral: white."
+
+msgctxt "txt:help.jar/help.txt:line:211"
+msgid "コメントについて"
+msgstr "Match Comments"
+
+msgctxt "txt:help.jar/help.txt:line:212"
+msgid "対戦の始めと終わりにライバルとコ"
+msgstr "You can exchange comments with"
+
+msgctxt "txt:help.jar/help.txt:line:213"
+msgid "メントを交わすことが出来ます。"
+msgstr "your rival before and after a match."
+
+msgctxt "txt:help.jar/help.txt:line:214"
+msgid "方向キーの上下でコメントの選択を"
+msgstr "Use Up and Down to choose one,"
+
+msgctxt "txt:help.jar/help.txt:line:215"
+msgid "し、決定キーで送信します。"
+msgstr "then press Confirm to send it."
+
+msgctxt "txt:help.jar/help.txt:line:216"
+msgid "コメントはデフォルトで開始時用3"
+msgstr "You start with six comments:"
+
+msgctxt "txt:help.jar/help.txt:line:217"
+msgid "つ、終了時用3つの系6つですが、対"
+msgstr "three for the start of a match"
+
+msgctxt "txt:help.jar/help.txt:line:218"
+msgid "戦回数が多くなるにつれ沢山のコメ"
+msgstr "and three for the end. Play more"
+
+msgctxt "txt:help.jar/help.txt:line:219"
+msgid "ントが使用できるようになります。"
+msgstr "matches to unlock more comments."
+
+msgctxt "txt:help.jar/help.txt:line:221"
+msgid "トレーニングについて"
+msgstr "Training"
+
+msgctxt "txt:help.jar/help.txt:line:222"
+msgid "ユーザー間での対戦と同様にCPU相"
+msgstr "Play against a CPU opponent"
+
+msgctxt "txt:help.jar/help.txt:line:223"
+msgid "手と対戦（トレーニング）すること"
+msgstr "under the same rules as a match"
+
+msgctxt "txt:help.jar/help.txt:line:224"
+msgid "が出来ます。"
+msgstr "between two players."
+
+msgctxt "txt:help.jar/help.txt:line:225"
+msgid "※マッチング待ち時間にも遊ぶこと"
+msgstr "You can also train while waiting"
+
+msgctxt "txt:help.jar/help.txt:line:226"
+msgid "が出来ます。"
+msgstr "for matchmaking."
+
+msgctxt "txt:help.jar/help.txt:line:231"
+msgid "再戦について"
+msgstr "Rematches"
+
+msgctxt "txt:help.jar/help.txt:line:232"
+msgid "対戦終了後に再戦を選択すると「相"
+msgstr "After a match, select Rematch"
+
+msgctxt "txt:help.jar/help.txt:line:233"
+msgid "手が対戦待ち受け中」、「相手が対"
+msgstr "to invite the same rival again."
+
+msgctxt "txt:help.jar/help.txt:line:234"
+msgid "戦中ではない」場合に、今の相手を"
+msgstr "They must be in Battle Standby"
+
+msgctxt "txt:help.jar/help.txt:line:235"
+msgid "呼び出すことが出来ます。"
+msgstr "and not already in a match."
+
+msgctxt "txt:help.jar/help.txt:line:236"
+msgid "※再戦はどちらかが2勝したら終了"
+msgstr "The series ends when either player"
+
+msgctxt "txt:help.jar/help.txt:line:237"
+msgid "となります（最大3戦）。"
+msgstr "wins twice (three matches at most)."

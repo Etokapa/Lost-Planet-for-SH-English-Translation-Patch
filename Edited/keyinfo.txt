@@ -1,0 +1,90 @@
+;;;;A-TYPE
+;;;;KEY A-TYPE
+ 
+Move: D-Pad
+Attack/Inspect: Confirm/7/9
+Open Menu: L Soft Key
+Swap/Pick Up Weapon: R Soft Key
+Move Camera: 1/3
+Toggle Aim: 2
+Change Control Mode: 4/6
+Grenade: 5
+Quick Turn: 8
+Anchor: */#
+Reload: 0
+ 
+;;;;B-TYPE
+;;;;KEY B-TYPE
+Move: D-Pad
+Attack/Inspect: Confirm/7/9
+Open Menu: L Soft Key
+Swap/Pick Up Weapon: R Soft Key
+Move Camera: 1
+Toggle Aim: 8
+Change Control Mode: 2
+Grenade: #
+Quick Turn: 5
+Anchor: 3
+Reload: 0
+Turn Right: 6
+Turn Left: 4
+;;;;Landscape A-TYPE
+;;;;KEY A-TYPE
+ 
+Move: D-Pad
+Attack/Inspect: Confirm/0
+Open Menu: L Soft Key
+Swap/Pick Up Weapon: R Soft Key
+Move Camera: #
+Toggle Aim: 9
+Change Control Mode: 6
+Grenade: 5
+Quick Turn: 7
+Anchor: *
+Reload: 8
+ 
+;;;;Landscape B-TYPE
+;;;;KEY B-TYPE
+Move: D-Pad
+Attack/Inspect: Confirm/#
+Open Menu: L Soft Key
+Swap/Pick Up Weapon: R Soft Key
+Move Camera: 6
+Toggle Aim: 0
+Change Control Mode: 4
+Grenade: *
+Quick Turn: 5
+Anchor: 9
+Reload: 7
+Turn Right: 8
+Turn Left: 2
+;;;;Landscape A-TYPE
+;;;;KEY A-TYPE
+ 
+Move: D-Pad
+Attack/Inspect: Confirm/0
+Open Menu: L Soft Key
+Swap/Pick Up Weapon: R Soft Key
+Move Camera: *
+Toggle Aim: 7
+Change Control Mode: 4
+Grenade: 5
+Quick Turn: 9
+Anchor: #
+Reload      ÅF8
+ 
+;;;;Reverse Landscape B-TYPE
+;;;;KEY B-TYPE
+Move: D-Pad
+Attack/Inspect: Confirm/*
+Open Menu: L Soft Key
+Swap/Pick Up Weapon: R Soft Key
+Move Camera: 4
+Toggle Aim: 0
+Change Control Mode: 6
+Grenade: #
+Quick Turn: 5
+Anchor: 7
+Reload: 9
+Turn Right: 2
+Turn Left: 8

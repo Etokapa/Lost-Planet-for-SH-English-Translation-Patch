@@ -1,0 +1,13 @@
+{$LPSH_DOMAIN:localhost} {
+	@relay path /v1/relay
+	log_skip @relay
+	encode zstd gzip
+	request_body {
+		max_size 64KB
+	}
+	reverse_proxy server:8080
+	log {
+		output stdout
+		format json
+	}
+}

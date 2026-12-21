@@ -1,0 +1,8 @@
+Noto Sans CJK JP Regular, release Sans2.004 (unmodified static OTF).
+Source: https://github.com/notofonts/noto-cjk/tree/Sans2.004
+Font: https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf
+License: https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/LICENSE
+Font SHA256: 68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5
+License SHA256: 6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2
+Copyright information is embedded in the unmodified font's name metadata.
+Redistribution license: SIL Open Font License 1.1, included as OFL.txt.

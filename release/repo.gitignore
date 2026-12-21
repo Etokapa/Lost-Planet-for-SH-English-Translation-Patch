@@ -1,0 +1,17 @@
+Build/
+**/build/
+**/target/
+**/userdata/
+/Original/
+/The Patch/
+/tools/
+*.zip
+*.rar
+*.jam
+*.jar
+*.sp
+*.class
+*.exe
+*.log
+.env
+!.env.example

@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Lost Planet SH native UI\n"
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# English source strings are used when an entry is absent or untranslated.
+# Build generates build/native-ui.pot. Copy entries here to edit native labels.
+# Recovered game strings remain in Localization/en-US.po, Edited TXT/MDT/RC.

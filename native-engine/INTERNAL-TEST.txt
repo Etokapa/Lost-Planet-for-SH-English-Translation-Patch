@@ -1,0 +1,1783 @@
+Lost Planet SH Windows - Campaign development build
+=============================================
+
+This is the source-built C++ port, not the Java/OpenDoJa compatibility game.
+Versus HUD (r183): the original scoreboard, timer, blue/red score bars and
+Data Post icons replace plain text. Both players see their own score/posts in
+blue and the rival's in red. This also applies to CPU Training. Match
+timing, scoring, and the checkpoint format are unchanged.
+LIFE/T-ENG HUD (r182): damage leaves the original twelve-frame LIFE trail on
+the player's current pilot or suit meter. Picking up T-ENG highlights its
+digits for five source frames. These are visual only. Use matching builds
+for multiplayer and checkpoints.
+Data Posts (r181): fully raised posts draw the original additive thermal
+model toward the next Data Post or mission goal. Versus opponents use a red
+material derived from the original uniform environment texture. Co-op
+partners retain the same color. Post behavior and checkpoint schema are unchanged.
+Enemy hit feedback (r180): direct and blast hits use the original fixed
+additive flash, with one slot per source frame. Mantis, Queen and generator
+hits retain a separate, offset Akrid splash. Damage is unchanged; use
+matching builds for checkpoints and multiplayer.
+T-ENG visuals (r179): uncollected drops glow from the original additive atlas
+at their real world position. Collection shows a three-frame glow at the
+local collector; expired drops retain a separate world-position effect.
+Resource values and collection bounds are unchanged. Use matching builds
+for checkpoints and multiplayer.
+Ground pickup visuals (r178): dropped guns and grenades show the original
+rotating six-strip bracket around their existing artwork. Brackets use one
+draw each and disappear with the local player's pickup. In-flight grenades
+are unchanged. No checkpoint or resource changes.
+Projectile visuals (r177): Energy Gun shots draw a charge-sized additive
+orb and Plasma Gun shots draw two crossed strips, using their original
+atlas cells. Machine-gun rounds and missiles retain the original invisible
+in-flight behavior. This does not alter shots, hits or the checkpoint schema.
+Energy effects (r176): holding fire shows a four-frame muzzle glow that grows
+with charge and pulses at the original critical values. Release resets the
+flash size; the new enemy suit uses its authored full-size flash. Damage,
+charge limits and firing cadence are unchanged. Use matching builds for
+network sessions and checkpoints.
+On-foot muzzle placement (r175): the flash follows each player's interpolated
+root and aim heading with the original yaw-only offset, instead of lingering
+at an approximation of the projectile ray. The shot ray is unchanged.
+This adds ownership to native checkpoints; use matching builds.
+Weapon effects (r174): charged energy impacts use their original additive
+texture bank, separate from missile impacts and T-ENG pickups. Windowed combat
+verification also checks that live muzzle flashes never sample the pickup bank.
+The new effect changes the native checkpoint schema; use matching builds.
+Grenade presentation (r173): flying grenades now draw at their actual flight
+position. Detonation draws the original raised, four-frame billboard from the
+grenade's replicated flight state, not the generic missile blast. Within the
+original strict planar threshold it follows the local viewer's feet; the
+damage origin stays at the grenade. This does not change projectile motion,
+Friendly Fire, hit radius or checkpoint schema.
+Projectile impacts (r172): bullet hits on ground and visible walls choose
+snow or rock from the intersected triangle's material flag, independent of
+mission snowfall. Explosive terrain impacts no longer also emit a normal
+ricochet. Direct player hits no longer emit a rock sprite. The focused native
+impact checks cover both terrain layers, both weather settings, flag bits,
+NPC and both player owners, regular shots and missiles. Source camera offsets,
+explosion artwork variants and enemy-hit timing still need comparison.
+Projectile expiry (r171): a missed shot now disappears silently instead of
+creating an impact or blast in open air. Guns and suit missiles keep the final
+movement interval implied by the original pre-decrement lifetime check. Hits
+on that interval still resolve normally. Native regression cases cover four
+weapons, both player owners and NPC shots, with and without a final wall hit,
+including a checkpoint immediately before expiry. This does not establish
+original projectile rendering or collision parity in all terrain.
+Player blast handling (r170): grenade/missile/charged blasts now use the original
+asymmetric source-space boundary, float distance and integer reaction bearing.
+Charged-shot owner immunity applies only on foot: boarding a suit before impact
+does not shield that suit. Suit blast damage remains separate from pilot HP.
+8,064 untouched original player-branch cases match 32,256 native actor/suit
+contexts; four actual native charged wall impacts damage the mounted owner.
+An ordinary grenade pickup/throw/detonation route retains exact input/checkpoint
+replay. Original explosions do not raycast walls; no wall occlusion was added.
+These checks do not finish projectile collision, enemy blast regions or terrain
+and animation-event acceptance for all missions.
+Retained-session authority (r169): losing the transport no longer makes the
+retained shared world behave like an offline game. Gameplay/config writes,
+result confirmations, retries and new hosting requests remain blocked until
+recovery; failed reconnect attempts keep the same partner binding and world.
+Use Reconnect retained match (host first, then guest), or Disconnect to explicitly
+leave the retained match. Disconnect is now available after a connection loss;
+it returns the protocol to offline without deleting saves/checkpoints.
+Focused policy checks cover both roles and all five campaign phases. Two real
+windowed clients at 100-ms added RTT / 20-ms jitter retain unchanged worlds,
+reject restart/rehost requests, reconnect, complete co-op and continue results.
+This is controlled local TCP recovery, not Internet or full disconnect acceptance.
+Result controls (r168): arrows/D-pad and fresh stick directions select OK,
+Retry/Rematch or Continue; Enter or mapped Confirm/Attack accepts the selection.
+Back/Select/Escape retries, matching the original result soft-key behavior.
+Online guests can confirm OK but cannot restart or advance the host's mission.
+Initial held sticks, focus loss and controller removal do not queue result actions.
+Arrow-key releases on menu/result entry now clear previous gameplay holds.
+Windowed recorded-input checks send real SDL key events for OK, Retry and Continue;
+Retry/Continue must load AND render the correct new mission. SDL virtual-device
+checks cover mapped D-pad, Start and Select; physical BT/USB acceptance remains open.
+Campaign result routing (r167): OK now uses the recovered original mission
+advance rule instead of always reopening the completed mission. Success selects
+the next mission briefing; a chapter's last mission selects the next area; the
+final campaign mission returns to the title. Failure keeps the same briefing
+available for retry. Existing explicit Retry/Continue controls remain available.
+All 36 original advance calls and 72 native success/failure menu routes are
+checked, including confirming that the selected briefing launches the right stage.
+This fixes result navigation, not full boss/cutscene or campaign acceptance.
+Guest movement prediction (r166): guests now use the same original last-record
+boundary predicate as the host, including disabled final records and nonpositive
+radii. Exploration consistently bypasses the mission boundary. Camera input is
+combined before pitch clamping in one shared routine; mode changes, backward
+walking and idle/start/stop animation clocks no longer differ during prediction.
+2,160 native host/predicted movement updates cover both actors and exploration
+modes on six supplied boundary layouts. Combat, resources and world time remain
+host-authoritative. These are movement fixtures, not all-terrain/action acceptance.
+Suit action/arm clocks (r165): the rider's eleven-frame firing action is now
+separate from each arm's six-frame readiness. Parked arms stop cooling; occupied
+arms advance on the original weapon tail even while the rider action is paused.
+Exiting/remounting clears the rider action without resetting either arm's ammo or
+readiness. Both old/new suits and player contexts match 600 original callbacks
+covering held triggers, ammo exhaustion, remounting, interruption and pause.
+The comparison supplies the inspected original shot-emission reset; it does not
+claim full original projectile/terrain/aiming acceptance.
+The gun-tip T-ENG error remains corrected: live muzzle flashes use effect2,
+not the effect1 pickup artwork. Windowed Mission 1 combat verifies the rendered
+flash, atlas selection, four enemy kills and result continuation.
+Suit transfer/input ordering (r164): boarding/exiting runs before weapon requests,
+not after movement/fire. Boarding wins over a nearby ground weapon and cancels
+reload, grenade, swap and actor post actions; a committed post auto-rise continues.
+Exit/fire combinations use the on-foot weapon, never an extra suit-arm shot.
+Preserved the original exit-press weapon-swap quirk when carrying two weapons.
+Native one-press revival still wins over boarding. No late boarding/exit or second
+transfer bypasses the start-of-callback availability, hurt or HUD gate.
+416 original supplied transfer/request cases match 1,664 native actor/suit contexts
+and checkpoint continuation; twelve native edge cases cover revival, grenade
+release, movement into boarding range, final-substep gates and automatic ejection.
+This does not finish camera or full authored-terrain chains; r165 covers arm clocks.
+Vital Suit ejection (r163): a destroyed/exhausted suit now releases a LIVING
+pilot when the original exit gates permit it. Removed the invented thirteen-frame
+wait, forced pilot death and forced suit heat loss. Front/rear hurt states and
+the original twelve-frame HUD life-subtraction timer can defer an exit.
+Pilot health, T-ENG, inventory and the parked wreck remain independent; airborne
+pilots continue falling normally. The original stationary timeline matches 48
+scenarios / 1,344 callbacks for both suit types and players, including regeneration,
+heat use, HUD delays and 8,064 partial checkpoints. Four native airborne cases
+also verify subsequent, separate on-foot death and revival. Full suit terrain,
+weapon, transition and original-renderer fidelity still require work.
+Player/suit contact damage (r162): enemy contact no longer interrupts Versus
+get-up, while direct/projectile damage still can. On-foot front/rear reactions
+use the original integer bearing contract. Suit contacts preserve the original
+world-origin scratch-vector behavior, audited across all 79 original classes;
+Mantis light/heavy contact deals 200/800 suit damage instead of on-foot power.
+216 coupled original hurt callbacks, 144 on-foot contact/get-up cases and 720
+suit damage/direction/destruction cases match. Both native actor contexts and
+suit types are covered, plus eight live Mantis authored/fallback contact cases
+and 1,296 partial checkpoints. This is not whole terrain/collision/mission or
+original GPU acceptance. Full suit state-machine fidelity remains unfinished.
+Human relative poses (r161): normal idle/walking/firing now select the original
+directional poses and rotate the upper object independently. Backward walking
+plays its leg animation in reverse; ordinary airborne poses use action 20.
+The pose clock resets on movement start/stop and advances while idle, matching
+the inspected request/MoveMan3 counter rules instead of using mission wall time.
+The original integer relative-angle smoother feeds anchor launch history, is
+independent per player and survives checkpoints/Versus respawn. Damage cancels
+the complete anchor state rather than leaving stale hooked/phase flags.
+Original normal-pose comparisons and windowed native submission checks cover
+these selectors, not complete original camera/control/terrain animation chains.
+Directional anchor poses (r160): use the recovered state-70 integer smoothing,
+directional animation selection and upper-object quarter turns instead of always
+using the forward shot. Each player retains independent pose history in snapshots.
+Complete camera/control history and terrain/transition fidelity remain unfinished.
+Gun flashes retain the additive effect2 atlas correction;
+the pure effect1 bank at the same UVs contains the incorrect T-ENG artwork.
+Shared anchor/player mission boundary (r158/r159): anchor pulling and normal player
+movement now use the same original limit contract as enemies/rivals/guardians.
+The last type-6 record wins even when disabled; earlier enabled circles do not
+remain additional limits. Zero/negative radii, exact-radius exclusion, height
+independence and Java float/int squared-distance conversion are preserved.
+182 untouched original DHitWallObj cases match the shared predicate and four
+movement-helper paths. Ten native core single-player/co-op/Versus actor cases
+verify movement/warnings and checkpoint continuation with a disabled final
+boundary. All 36 packaged campaign missions plus the arena have positive limits
+containing all 38 player spawns. Normal windowed Mission 1 combat still completes;
+its muzzle capture uses the corrected atlas, not T-ENG.
+The existing windowed anchor-render driver now waits for an actual grounded
+player before sending Anchor. Authored mission spawns start above the floor;
+the old driver consumed its only press in midair. No player pose/ground state is
+forced. Failures now retain phase/input diagnostics, and the corrected driver
+passes extension, return/pull, recovery/jump, completion and textured cable checks.
+Boundary globals in the reference follow the inspected loader assignments; this
+is not full original MDT-loader/world execution. Synthetic native missions with
+no boundary records remain intentionally unbounded. Anchor ceiling/ledge/damage
+interruptions, authored-terrain edges and original GPU parity remain unfinished.
+Compatibility is 72. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Versus combo frame ordering (r157): accepted player damage now latches combo
+interruption until the recovered 100-ms score frame closes. Later projectiles
+cannot restart that interrupted combo merely because of list/player-slot order.
+Enemy/post base points are retained; the prior combo bank settles exactly once.
+The score frame closes after its three 30-Hz simulation substeps, including one
+closure for a shortened final frame. Entering death no longer invents a second
+interruption that clears the last paid bonus. Simulation/presentation rates are
+unchanged; only the recovered score transaction uses this 100-ms cadence.
+Original combat-stage order is audited. Unchanged original hit, combo, display
+and scene-303 settlement instruction blocks compose 72 supplied-event scenarios:
+432 reference frames / 5184 native updates across both actors and event orders,
+with every partial checkpoint. Cases cover bank/expiry, kills, nonlethal/lethal
+hits and final settlement. Sixteen native coupled-projectile cases verify real
+enemy-kill/player-hit collisions, including final-frame deaths; two inconsistent
+pending-interruption snapshots are rejected atomically. Prior score/respawn/post
+and campaign co-op comparisons remain passing.
+These are scoring-block compositions and headless native collisions, not a full
+original combat/judge/scene-transition or remote packet-order acceptance. The
+remaining integration/attribution cases stay on the checklist.
+Compatibility is 71. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Versus earned-score rules (r156): removed the invented 100-point player-kill
+award and the combo increment it caused. Player deaths remain native statistics;
+they do not count as scored enemy kills. Existing enemy/post awards are retained.
+A read-only audit covers all 79 original classes and all 15 writes to the private
+earned-score field, with zero reflective Field setters. The seven writing methods
+contain initialization/reset, nine enemy-kill branches, Data Post capture and
+three combo-settlement paths; there is no rival/player-death award.
+The untouched enemy damage boundary supplies 24 guardian army/open/closed/lethal
+credit cases and 24 non-scoring rival-proxy controls. Eight headless native
+owned/environmental projectile-death cases retain genuine enemy credit without
+invented player-kill points or combos. Simultaneous deaths preserve a timed draw
+and permit normal result acknowledgement. Original combo/display and respawn
+references, checkpoints and campaign co-op isolation remain passing.
+Proxy HP is not treated as independent native player HP. These supplied-input
+fixtures do not close all enemy archetype/neutral-friendly-fire attribution,
+combined final-combo/death ordering, original GPU combat or remote-order tests.
+Compatibility is 70. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Versus death/get-up/respawn (r155): replaced the invented fresh-loadout reset
+with the original two-stage state-60/84 chronology. Health returns at 1.8 seconds;
+position/control return at 3.8 seconds. The get-up animation is restored, heat
+continues draining, and ammo, magazine, grenade count, pickups, control preference
+and session statistics survive. The extra 3-second post-respawn immunity is gone.
+The death transition callback is protected; later get-up is damage-vulnerable.
+A nonlethal hit cancels the pending teleport; a lethal hit starts a new cycle.
+600 untouched original frames match both actor slots / 3600 native updates and
+all substep checkpoints, including depleted/full resources and repeat death
+during get-up. Four native input/interruption and three atomic snapshot rejection
+cases also pass. Existing combo/display, post races and campaign co-op checks
+remain passing. Campaign incapacitation/revival policy is unchanged.
+The reference uses supplied stationary damage/input and quarter-turn camera math,
+not original GPU/world combat or P2P. Rival kill-award attribution, authored-terrain
+interruptions and combined timer/result edges remain on the checklist.
+Compatibility is 69. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Shared Versus post activation (r154): removed the invented exclusive kneeling
+reservation in Versus. Both humans can begin at the same idle post before either
+commits. Fixed P1/P2 world-update order resolves tied commitments; an interrupted
+player cannot clear another player's reservation/reward attribution. Shared
+campaign posts retain their single-activation reservation. Already committed
+captures finish through damage without awarding an interrupted stand's score.
+Forty-two shared-post scenarios match 4200 composed original-routine frames /
+12600 native updates, with all substep checkpoints. The comparison runs two
+original local player-state machines and one post clock under the native host's
+ordering contract, NOT the old game's separate-peer/network ordering. Eight
+native overlap/damage cases, campaign reservation isolation and previous human,
+CPU and single-player post references pass. Live network contention, rematch and
+the remaining duel edge cases are still on the checklist.
+Compatibility is 68. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Data Post activation ordering (r153): a CPU reach now queues its capture signal
+until after the human update, matching the original DriveDataPost stage. Human
+activation remembers whether it started as a raise or retake rather than choosing
+again at commitment. Pending returns retain their lowering/upward phase when an
+auto-rise interrupts them; another signal does not restart an existing return.
+Ownership, capture counts, stand score and heat rewards follow that ordering.
+Twenty-four coupled human/CPU scenarios (three starting heights, eight signal
+times) match 2400 untouched original frames / 7200 native updates, including every
+substep checkpoint. The existing 195-frame/two-player-slot comparison, four
+interruption cases, CPU return and single-player post timing checks also pass.
+Five malformed pending/activation/phase snapshots are rejected without mutation.
+These are supplied signal/pose fixtures, not complete autonomous or two-human
+network ordering acceptance; those remaining tasks stay on the checklist.
+The gun-tip sprite correction is retained: muzzle flashes use the additive
+effect2 atlas rather than the T-ENG atlas. A new windowed Mission 1 replay
+completes all four kills and records 324 muzzle draws with zero atlas errors;
+the captured frame shows the white muzzle flash instead of a heat pickup.
+Compatibility is 67. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Autonomous guardian sequencing and neutrality (r152): the live chooser now uses
+the original float/int planar range contract instead of double hypot. An audit
+of all 79 classes in the original package/nested archives finds exactly one
+guardian-Army write: its constructor initializes zero. There are no later field
+assignments or reflective Field setters. Post capture does not ally a guardian.
+The port's invented guardian-owner field, owner hit immunity, target reassignment
+and allied projectile team are removed. Both players can damage a vulnerable
+guardian; its shots remain neutral. Post ownership, points and guard recovery
+stay independent. This supersedes earlier notes about transferring guardian
+allegiance on capture. Neutral nearest-player selection remains native policy.
+Original ListActionDataPost is also compared in 360 eligibility cases. Recovery
+action 1211 blocks starting a capture; only down action 1212 releases the post,
+even for disabled-but-associated guardian slots. The first eligible in-range
+post has priority when posts overlap. An owned but unraised post remains eligible.
+Native mutual-exclusion locks for a running two-player activation are retained;
+simultaneous/rising/returning activation races still require integration checks.
+The untouched original DriveEnemyOrderCommon and DriveEnemy dispatcher run
+continuously against four recorded actor-pose trajectories on arena geometry.
+All nine normal actions occur, including return-home: 1760 source callbacks /
+5280 native updates match action/frame, position/yaw, found/hit/open latches,
+previous action, shared LastPos, exact RNG values and partial-step checkpoints.
+The traces cover 12 post-color changes; six original local-view neutral cases
+also match. The recording supplies player poses, not expected enemy outcomes.
+Focused capture/retake checks retain scores and confirm both players can damage
+a vulnerable neutral guardian, and its neutral shots can damage either player
+regardless of post color.
+Shots are deliberately cooling and post-color/hit changes are injected stimuli, not
+post captures or damage events. The original local view is projected onto the
+selected native actor; this does not claim original P2P synchronization. Silent
+render submission and pinned desktop math remain adapters. Full combat, actual
+post/guard recovery overlaps, visual attachments and other combined edges remain
+on the checklist; this is not full arena acceptance. Existing terrain/recovery,
+action/perception and shot/down-effect comparisons remain passing. One full
+windowed Training match checks integration and normal results continuation.
+Compatibility is 66. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Guardian down/recovery state (r151): the missing-floor path now restores X/Z
+from the original shared LastPos value rather than keeping an invented local
+position. Only normal strafe/approach callbacks and successful down-state floor
+queries write it; the value is shared across guardians, replicated, checkpointed
+and rejected atomically if malformed. Down-state roll wraps in original float
+degrees, recovery retains the source 5-degree steps and UpCnt boundaries, and
+both simulation/presentation interpolate across the short rotation arc at
+the +/-180-degree seam instead of spinning through almost a full revolution.
+Six complete original down/recovery cycles match 1450 callbacks / 4350 native
+updates with every partial checkpoint. Cases include actual arena floor,
+missing floor, roll seam inputs and a second guardian writing the shared value
+mid-cycle. Original RNG consumption and native invalid-state rejection match.
+The cycles start from supplied down states; this is not acceptance of damage
+attribution, autonomous ownership/order chains, original GPU attachment fidelity
+or particle lifetime over the full cycle. Existing action, terrain and shot/
+down-effect comparisons remain passing. One full windowed Training match checks
+integration/results and normal-input Mission 1 retains the corrected gun flash.
+Compatibility is 65. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Cyclops authored-terrain movement (r150): the arena guardian now uses a dedicated
+source-style collision step instead of the simplified native circular limit.
+The last type-6 boundary record wins even when disabled, exact radius is outside,
+and range tests retain the original float/int arithmetic. PLAYER walls retain
+priority over INVISIBLE walls; floor snap precedes movement and wall recoil does
+not invent a second floor snap or foot offset. Arrival uses original planar
+distance rather than double-precision hypot at its threshold.
+The untouched original geometry loader reads stage8Area1.elv directly from the
+original nested stage.jar; bytes must match the converted arena. Original floor,
+wall and Cyclops movement routines match 20 collision cases (10 wall hits,
+8 floor snaps, 2 boundary rejections) and 32 supplied movement chains across
+667 callbacks / 2001 native updates, with every partial-step checkpoint checked.
+The initial actions/targets are supplied, rendering submission is silent and
+matrix/vector normalization uses pinned desktop math, not the proprietary SDK.
+This is not acceptance of all autonomous arena paths, ownership changes or GPU
+attachment fidelity; those remain on the checklist. Existing action/perception
+and shot/down-effect comparisons also pass. A full windowed Training match checks
+normal timed results; normal-input Mission 1 retains the corrected muzzle flash.
+Compatibility is 64. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Training CPU damage boundary and muzzle verification (r149): the original
+DriveEnemyForCollisionCommon excludes type 30, and its named CPU hurt/death
+constants have no live dispatch. Offline Training CPU damage now preserves
+health, actions and score instead of inventing human hurt/death/respawn behavior.
+This rule is restricted to the offline CPU: human players in single-player,
+Versus and co-op remain damageable. This supersedes earlier notes about needing
+to implement unused CPU hurt/death states; authored-terrain/action-chain work
+is still open. Twenty-four untouched original CPU damage cases and four nonfatal
+spider positive controls match; native real-player isolation and checkpointed
+grenade release/interruption checks cover the integration boundary.
+The gun-tip flash uses the additive effect2 atlas, never the pure effect1 bank
+whose identical UV coordinates contain T-ENG artwork. All four weapon banks are
+checked; a normal-input windowed Mission 1 run additionally captures the machine
+flash and verifies real muzzle draws with zero wrong-atlas draws. Ordinary
+gameplay does not read back the framebuffer. Genuine T-ENG pickups are unchanged.
+One full windowed Training match checks timed results and confirmation. These
+focused checks do not establish complete original combat or authored-arena parity.
+Compatibility is 63. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+CPU directional poses and upper-body assembly (r148): healthy CPU moving actions
+now use the original relative-angle selector instead of human walking poses.
+Recovered integer wrapping, 85% smoothing, direction bins and frame loops are
+maintained state. Source action/walk counters survive action changes and reset
+at the original grenade boundary. The grenade action also refreshes its target
+each callback, so forced retreat uses the last live target, not the initial one.
+Legs retain body yaw; the upper mesh and both weapon meshes use SetRivalAnim's
+whole-object quarter-turn offset. Stored RivalAnimUpperAng is preserved but is
+not invented as an extra bone rotation: original DrawObj does not consume it.
+1080 original relative-pose cases and 135 upper-object orientations match;
+180 original movement callbacks also match live pose/counter submission with
+partial-step checkpoints. Native loop-seam interpolation and human isolation
+are checked. One full windowed Training match verifies real CPU pose draws,
+separate upper/leg directions and timed result continuation; its diagnostic
+capture is conditional on the rival's projected position being on-screen, never
+ordinary-frame readback. The retained r148 frame is partially occluded and is
+not evidence of original GPU/waist-attachment visual parity.
+These checks do not establish original GPU parity or complete hurt/death/respawn
+and authored-terrain pose chains. Those remaining tasks stay on the checklist.
+Compatibility is 62. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Dedicated CPU movement (r147): normal CPU advance/strafe/retreat/post movement
+no longer runs through human walking and gravity. Recovered source endpoints
+use both independent height accumulators, nearest PLAYER/INVISIBLE wall queries,
+the source boundary rule, 70-unit recoil and a second height step. The endpoints
+and yaw are spread across three 30-Hz updates; checkpoints retain partial motion.
+Post seeking now continues until arrival or collision instead of expiring after
+one callback. Grenade throws remain stationary and do not inherit the human
+grounded-only request gate. Hurt/death/respawn and composite poses are not yet a
+complete source rival implementation; those remaining paths are still open.
+360 original collision states and 180 original movement callbacks match live
+native actor endpoints across 540 updates with checkpoints. Queries use supplied
+planes/floors and axis-normal/pinned-desktop-matrix adapters, not an authored-
+terrain or proprietary SDK oracle. Existing 3200 order cases, 1800 live CPU ticks,
+post-return, grenade and codec/session checks pass. A full windowed Training
+match verifies arena integration and normal timed-result continuation.
+Compatibility is 61. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Cyclops bearings/movement/detection (r146): firing and return-home bearings now
+use the recovered GameMain/Mgr3d angle contract, including zero-axis substitutions
+and historical quadrant offsets. Approach turning uses original float operations;
+movement uses the original single yaw-matrix fixed-point offset rather than
+separately quantized forward/side vectors. Moving callbacks clear body roll.
+Detection now uses the original float 3D distance and integer-truncated wrapped
+cone angle, including strict 2000/3000 distance and 45-degree boundaries.
+336 original action states match 1008 native updates with partial-step checkpoints;
+200 original live-order perception cases match. The supplied terrain is flat or
+missing, walls are disabled and arbitrary-angle matrix math comes from pinned
+desktop math. These are component comparisons, not proprietary SDK or complete
+authored-arena parity. Existing shot/down-effect and guard/recovery checks pass.
+One full windowed Training match checks actual arena AI and result continuation.
+Remaining Cyclops work is authored-terrain action chains, target/ownership changes,
+wall/boundary/missing-floor edge behavior and recovery/attachment presentation.
+Compatibility is 60. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Versus earned/displayed scores and combo state (r145): earned points and the HUD
+counter are separate. The displayed total catches up by 10 per original 100-ms
+frame, independently of desktop FPS. Received post penalties reduce only that
+display counter, as in DriveDataPost; they no longer incorrectly reduce final
+earned points. Human Training retakes do not invent a penalty on the CPU's score.
+The original three-phase combo clock replaces the countdown: a single kill does
+not expire on its own; multiple kills bank a bonus, timeout enters a settlement
+phase, and an accepted on-foot hit settles the pending bonus instead of losing it.
+Score/display/phase state is replicated and checkpointed, with bounded validation.
+576 original combo/display instruction frames match both native actors across
+3456 native updates with checkpoints. Simulated presentation clocks at 30, 60,
+144 and 1000 Hz produce identical worlds; this is not a four-rate GPU claim.
+Build-only nestmate helpers execute instruction blocks copied unchanged from
+the original JAR. The production implementation remains C++; the JAR is unchanged.
+Human/CPU post and single-player post timing regressions pass. One full windowed
+two-client Versus match checks results and continuation. Remaining: damage/kill
+award attribution, overlapping posts and final-combo/death/remote-order edge cases.
+Compatibility is 59. Both peers need this build; original/profile saves are kept,
+while older in-progress native checkpoints are incompatible.
+
+Human Versus Data Posts (r144): first activation assigns ownership when raising
+begins; a full-height retake now lowers the post before raising it for its new
+owner. Capture points are credited when the player finishes standing, rather
+than waiting for the independent post animation. The UpCnt multiplier and heat
+reward follow their original callback boundaries. Returns do not invent the
+auto-rise completion sound. A committed return survives player interruption.
+195 untouched-original frames match both player slots across 1170 native updates
+with partial-step checkpoints; four native interruption fixtures pass. CPU return
+and single-player post timing regressions remain covered. A windowed two-client
+Versus match checks launcher, protocol, full timed results and confirmation.
+These are component/two-client integration checks, not full original Versus
+parity: overlapping activations, score-display catch-up and complete penalty/
+combo accounting remained open at r144. The r145 work above supersedes the
+previous persistent native opponent penalty and score-display implementation.
+Compatibility is 58; both peers need this build. Original/profile saves are kept;
+older in-progress native checkpoints are incompatible.
+
+CPU Data Post handoff (r143): reaching a post uses the original CPU signal,
+not the player's kneeling interaction. Ownership and guard affiliation transfer
+immediately, the CPU receives 100 points and the player loses up to 200 points.
+Retaken posts lower, visit the original extra zero-frame callback, then rise.
+An already running auto-rise finishes before the return; neither actor receives
+the player's heat reward for a CPU return. CPU grenade releases award 20 points.
+204 untouched-original return frames match 612 native substeps, including
+checkpoint continuation; a separate 183-tick fixture checks pending-rise priority.
+Human Versus retake rules remain unchanged. Full CPU movement, overlapping post
+activations and authored-arena parity are still unfinished.
+Compatibility is 57. Both peers need this build. Original saves are preserved;
+older in-progress native checkpoints are incompatible.
+
+CPU action-policy migration (r142): the player-facing Training opponent no
+longer uses the periodic opponent/post/ammo heuristic or continuous gunfire.
+It uses recovered advance/left/right/grenade/retreat requests, action durations,
+purpose-tag RNG consumption and strict source cooldown/camera-distance gates.
+The original helper's randomly selected purpose is deliberately overwritten
+with zero by GameMain; the port preserves that behavior instead of inventing
+a six-second purpose cycle. The old heuristic remains explicitly test-only
+for scripted network acceptance, not ordinary Training.
+All 3200 untouched-original order cases match. A 1800-tick native sequence
+exercises advance, both strafes, grenades and retreat and restores its partial
+action/RNG checkpoint exactly. One full windowed 60-FPS Training match verifies
+real actions, timed results and normal confirmation. No new all-rate or full
+original-runtime parity claim is made.
+Remaining at r142: source CPU body collision/movement, relative poses, precise
+forced transitions, post handoff/return and offscreen accounting. The r143 work
+above supersedes the CPU post interaction; V01 is intentionally still open.
+Compatibility was 56. Both peers need the same build; existing profile/original saves
+are preserved, while older in-progress native checkpoints are incompatible.
+
+Muzzle artwork correction (r141): gun flashes now sample effect.jar!/efｆect2.bmp,
+the original live additive bank, instead of efｆect1.bmp's pure/alpha bank.
+The same (128,128) coordinates contain a T-ENG pickup in effect1 and a gun flash
+in effect2, which caused the orange pickup sprite at the muzzle. All four weapon
+flash variants use the corrected bank. Genuine T-ENG pickups remain unchanged.
+References: GameMain.LoadEffData/LoadAddEffData and live Mgr3d.DrawAddEffect
+types 1/6/8/17, submitted with pAddTransEffectTex[0]. OldDrawAddEffect is unused
+and must not be used as the live UV/bank reference.
+Focused verification covers atlas/frame mapping and a live windowed Mission 1
+combat/result run with a diagnostic muzzle capture. No ordinary-frame readback,
+asset rewriting, texture-pack layout changes or mipmaps were introduced.
+Compatibility remains 55; this is presentation-only, not a CPU-policy change.
+
+Grenade commitment / CPU throw restoration (r140): ammunition is consumed on
+release, not windup. Damage before release cancels without losing a grenade;
+damage afterward neither refunds it nor duplicates the emitted projectile.
+Source: MoveMan3 state 13 and DriveOnMain's AddGrenade/ammunition boundary.
+CPU Training throws now use DCpuRivalThrowGrenade's stationary 12-frame action,
+source-frame-5 release and local hand offset (20,200,0); player/guest throws
+retain the existing frame-4 release and (20,200,30) offset. CPU decision-making,
+movement and post behavior remain incomplete: this is NOT the full CPU rewrite.
+Focused checks cover 33 interruption timelines and exact mid-action checkpoint
+continuation, plus a normal authored grenade pickup/throw route and a windowed
+Mission 1 combat/result check. No forced route is counted as campaign acceptance.
+Compatibility is 55; both peers need this build. Original/profile saves remain
+intact, but older native in-progress checkpoints are incompatible.
+
+Menu audio restoration (r139): area/mission selection, help and utility screens
+now use original BGM slot 0 instead of continuing the title theme (slot 6).
+Valid confirmations and Back route to original effects 5/3; mission arrows use
+effect 5, while area/title arrows stay silent. Cues are consumed once and are
+local presentation only. Music transitions preserve active effect tails.
+Source references: SceneMG.selectMode; Helpetc.DriveOnAreaSelect,
+DriveOnMissionSelect and DriveOnHelp. Native-only utility screens use menu music.
+Windowed navigation in all three orientations verifies these routes, NOT audio
+listening/pixel parity. The sound-bank and dummy mixer checks verify asset
+availability and music/effect isolation. Compatibility remains 54; no simulation,
+save-format, translation or preservation workflow changes were made.
+
+Footstep snow restoration (r138): AddSnowBlock/DriveSnowBlock's 15-unit integer
+heading, discrete five-unit gravity steps, source-boundary elevation queries and
+restFrame=20 lifetime replace the approximate continuous particle motion.
+Native 30 Hz intermediate motion remains smooth. Airborne movement no longer
+emits grounded footstep snow. Reference: GameMain MoveMan3 and lines 4684-4764
+of the recovered source; this is source-derived verification, not a new original
+device capture or a full environmental-effects acceptance claim.
+Compatibility is now 54: both peers must use this build. Existing profile saves
+remain intact; older in-progress native checkpoints are version-incompatible.
+
+Soldier sustained-fire verification (r137; runtime unchanged): all 640 original
+DNevecShotCommon/GameProc weapon-tail frames match native shot decisions across
+four weapons, request gaps, cold/disabled actors and paused world clocks.
+All 70 accepted shot requests and historical-aim RNG-call counts agree. The
+720-frame original order/action chains now also execute the real weapon tail
+and compare live shot counts with native, including mixed-weapon squads.
+Existing 1920 actor-state and eight hit/death/drop chain checks still pass.
+No cooldown "fix" was applied: the observed behavior already matches. This is
+supplied-terrain/bullet-pool reference evidence, not full authored-obstacle,
+grenade, rendering or Internet acceptance. Those remaining checks stay listed.
+Compatibility remains 53; the gameplay executable is unchanged from r136.
+
+Campaign route acceptance (r136): all 36 solo and all 36 two-actor co-op missions
+complete through normal controls, with recorded-input replay, exact midpoint
+checkpoint continuation, and host/guest result confirmation. No mission data,
+health, damage, ammunition, heat or enemy AI was weakened to obtain completion.
+The verification pilot now chooses safer escape entries, clears attackers before
+collecting guarded resources, and preserves both weapon-first and escape-first
+strategies. This is developer/verification input code, not CPU Training AI.
+These 72 completions are native local simulation evidence, NOT an original-game
+comparison, full edge-case coverage or network/Internet acceptance. Remaining
+failure/revival/transition cases are still on PORT-CHECKLIST.md.
+Natural downed-player completions include 7-5 (host down, guest alive) and 8-6
+(guest down, host alive); both host and guest Confirm inputs leave the results
+in these simulations. Live two-process/network UI validation remains separate.
+Compatibility remains 53. Ordinary player controls, translation commands,
+OpenDoJa and original/imported saves are unchanged.
+
+Data Post source-clock correction (r135): the smooth native approach now fits
+inside the original activation clock instead of adding extra vulnerable time.
+The native kneel presentation is fitted into the remaining window; gameplay
+activation, stand/idle, 24-frame rise and the one-time 200 T-ENG reward match
+45 untouched original MoveMan3/DriveDataPost/ProcPlayerState frame records.
+No immunity, health, damage, reward amount or mission rules are relaxed.
+Compatibility is 53; both peers must update. Original saves/translation untouched.
+The preceding r134 campaign sweep completed 34/36 ordinary-input solo routes;
+2-1 and 4-3 remain unresolved acceptance gaps, not forced passes. The 2-1 route
+still fails survival after this fix, although its optional-post strategy can
+now raise both posts. This revision does not claim full campaign/Internet parity.
+
+Route navigation correction (r134): the developer/test pilot now preserves
+wall-hook aiming instead of replacing it with combat aiming every frame.
+Chapter 6-1 completes with ordinary solo and two-actor co-op controls, without
+cheats, forced outcomes or changed collision/damage/resources/mission rules.
+Recorded-input replay, mid-mission checkpoint and result continuation pass.
+The previous 6-1 route failure was a test-pilot input conflict, not evidence that
+the authored mission was impossible. This is not full-campaign or network proof.
+Results now say "Enemies defeated", including Nevec, rather than calling every
+kill an Akrid. Diagnostic actor captures no longer consume the requested results
+image. Simulation compatibility remains 52; OpenDoJa is untouched.
+
+Soldier serial-state correction (r133): Nevec deaths now record original action
+701, not spider action 102. The explicit native dead/zero-health state replaces
+Star's post-death life=10 sentinel; kills, score and drops cannot be awarded twice.
+720 original serial order/request/action frames (1920 soldier states, 112 action
+transitions) cover lone/squad, stationary/mobile, detection, defended-hit alert,
+target loss and reacquisition with the original seeded java.util.Random.
+Eight zero/nonlethal/lethal hit cases also compare original score, heat drop,
+19-frame death pose, freeze and removal timing. Mid-motion native checkpoint
+continuation is exact. Flat terrain/full original bullet pool isolate this check:
+it is not a claim of complete original campaign/projectile/Internet acceptance.
+Compatibility is now 52; both peers must use this build. Imported phone saves,
+translations, OpenDoJa and independent user profiles are unchanged.
+
+Native torso aiming (r132): alerted living Nevec soldiers turn their upper
+body and attached gun toward the nearest living player, independently of legs.
+Display > Native NPC torso aiming toggles this per profile (default enabled).
+This is an authorized native-only visual enhancement, not original-renderer
+parity: original Star stores upper angles without using them in DrawObj.
+Yaw is limited to 90 degrees and pitch to 60 degrees. Death/unalerted poses
+remain unchanged. It does not alter shots, collision, AI or network state;
+simulation compatibility remains 51. OpenDoJa and phone resources are untouched.
+Focused skeleton/profile checks and a windowed Chapter 6-3 recorded-input replay
+cover this revision, not full soldier AI/campaign/Internet acceptance.
+
+Defended-hit awareness correction (r131): accepted collisions alert Nevec,
+old suits and Cyclops even when defence or integer rounding yields zero damage.
+Zero-power requests still notify; negative/invalid requests remain rejected.
+No extra health loss, kills or score is invented. Original DriveBullet matches
+27 supplied power/defence cases; 54 native host/guest API/checkpoint cases and
+36 actual next-boundary Nevec/old-suit AI decisions beyond normal detection range
+pass. Existing original box, bullet-selection and blast comparisons also pass.
+This is component damage/awareness evidence, not full damage/death or network
+gameplay acceptance. Compatibility is 51; both peers must use this build.
+Original phone saves, imported progression and translation workflows untouched.
+Verification is focused; no fullscreen/display-mode tests or MSI are produced.
+
+Enemy suit jump restoration (r130): jumps use real original bearings and
+quantized integer displacement; launch/landing plume offsets use the same
+fresh Y-rotation helper and original float root addition. Normal suit movement
+shares that helper. 2688 untouched original jump/landing/plume states, including
+non-cardinal angles, and 136 serial jump source frames match native substeps and
+exact checkpoint continuation. Existing normal-motion, arm and damage checks
+also pass. Matrix coefficients come from pinned maintained desktop math, not
+proprietary phone-SDK/device numerical parity. Actor-owned prior orientation is
+retained deliberately instead of emulating cross-actor shared scratch corruption.
+Simulation compatibility is 50; both peers must run this build. Imported phone
+saves and profile progression remain separate and untouched.
+The normal Chapter 8-3 route completes in 2029 updates with three kills and
+1000 HP; the new suit actually spent 381 updates jumping. Replay diagnostics
+count submitted jump geometry and capture an airborne frame only when explicit
+replay capture is requested. Ordinary gameplay never enables this readback.
+The windowed 8-3 replay matches the full simulation state and continues through
+results/menu, submitting 762 jumping-suit frames at 59.96 FPS. The diagnostic
+airborne capture was visually inspected. No fullscreen/display-mode changes.
+Complete AI/campaign/Internet and original pixel/audio acceptance remain open.
+
+Enemy suit movement corrections (r129): normal old/new suit actions now use
+original real bearings and integer matrix displacement. Facing is owned by the
+action, including the original post-collision updates, rather than snapped by
+order selection. Old-suit watch uses the immediately previous player position.
+2976 original normal-movement samples cover six initial orientations (including
+non-cardinal), gravity, missing/fractional floors, wall recoil and boundaries;
+actual facing, pose/end state, three native substeps and checkpoints match.
+The original idle/watch comparison also uses real bearings. Matrices use the
+pinned maintained desktop implementation, not proprietary SDK numerical parity.
+Existing isolated firing/jump/arm/death checks pass with their documented scopes;
+native muzzle orientation remains actor-owned instead of the original shared,
+height-driven scratch-matrix behavior. Full original AI/render acceptance is open.
+Simulation/checkpoint compatibility is 49: both multiplayer peers need this build.
+Original phone saves and imported profile progression remain untouched.
+Chapter 6-3's earlier strategy-0 failure is resolved by the existing ordinary
+objective-focused strategy 1: five soldiers defeated, all three Data Posts,
+1126 updates, 1000 HP, exact input/checkpoint replay and normal result/menu
+continuation. Its windowed GPU replay ran at 59.95 FPS. No resource/outcome edits.
+Chapter 6-1 remains an ordinary-input navigation/acceptance gap. No full campaign
+or Internet acceptance is implied; no fullscreen/display-mode tests were run.
+
+Soldier movement restoration (r128): the original moving-action routines now
+own their first-frame facing and one-shot turn latch instead of snapping at
+decision time. Forward/backward runs, walks, grenade retreat, shooting retreat
+and strafing use original bearings and quantized integer matrix steps, retaining
+source range stops, final-frame endings, draw angles and moving leg counters.
+Moving soldier bullets start at the source-step endpoint, including its height,
+not the first third of the desktop interpolation. Original isolated action calls
+match 1872 cases and 5616 native updates with exact mid-motion checkpoints, fire
+gates and muzzle locations. Matrices use maintained desktop math; this is not
+proprietary phone-SDK numerical parity or complete live soldier AI acceptance.
+Native checkpoint/network schema is 48 to retain the movement latch. Both peers
+must run this build; old versioned checkpoints are not silently reinterpreted.
+Original phone saves and imported profile progress remain separate/untouched.
+Focused integration evidence: Mission 1-3 ordinary inputs, full-state GPU replay
+and result/menu continuation passed (59.92 FPS). This is a Genessa/spider mission,
+not Nevec acceptance. Authored Nevec begin in Chapter 6. Mission 6-1 loaded all
+20 actors and ran a five-second ordinary-input window check at 29.98 simulation
+Hz / 59.96 presented FPS; capture inspected. No fullscreen/display-mode changes.
+At r128 the ordinary-input pilot did not complete 6-1 with its 16 existing
+strategies, nor 6-3 with strategy 0. The latter now has normal completion/replay
+evidence in r129 above; 6-1 remains unresolved. No mission/resource/outcome edits
+were used to make those routes pass.
+
+
+Targeting/detection corrections (r127): crosshair, foot weapons and suit weapons
+query the same native aim solution, including nearer living Versus rivals,
+obstruction, cone/range limits, manual aim and viewed-player ownership. This
+removes the old mismatch where the HUD ignored a rival-directed firing ray.
+Soldier and old-suit detection now uses original Mgr3d bearing/axis/quadrant rules
+and original float distance rather than conventional atan2. The original game's
+864 world-coordinate perception/decision calls match actual native dispatch.
+Build-only FastMath follows the maintained degrees contract; this is not phone
+SDK numerical or device parity. The existing original stop/watch/fire, death,
+collision, checkpoint and shared native weapon tests remain focused component
+evidence, not complete soldier AI or original camera/convergence acceptance.
+No state-schema changes. Preservation/OpenDoJa and translation files untouched.
+
+Original crosshair restoration (r126): normal gameplay uses the original neutral
+and red 16x17 conpane.gif sprites, with the original eight-pixel anchor and logical
+HUD scaling. UVs use original asset dimensions, including with HD replacements.
+The extra target circle/line and numeric target health are debug-only. The sprite
+follows the current native aiming ray/lock; original phone camera convergence and
+Versus rival acquisition parity are still tracked under R04. No simulation or
+save-format changes. Focused atlas/anchor tests and isolated windowed landscape
+and portrait Mission 1 combat runs verify both sprite states through normal inputs.
+This is not full HUD, camera, campaign or Internet acceptance.
+
+Worm lifecycle completion (r125): enabling a worm preserves its current pose,
+heading, action, counters and position. Dormant/removed slots wait for the original
+distance gate and order/DriveEnemy boundary; live slots are not teleported or
+restarted. The independent original death notification survives reuse and is
+consumed exactly once. Checkpoints retain pending reservations, deferred orders
+and death signals. Return movement clears its body pitch from the original
+pre-collision height condition. Shared trigger counters decrement even when
+negative, including defined Java-compatible signed-integer wrap.
+180 untouched original event/order/DriveEnemy states and 96 original procTrigger
+states match native lifecycle/counter behavior and checkpoint continuation. The
+existing 6610 action/effect records, 1080 serial updates, 320 contacts, 16 hit/drop
+cases, 18 loader-home cases and 11700 decision cases remain verified. The asset
+audit finds 54 worms, 46 enable events, 17 potentially reused slots and no authored
+type-16 generators. Unused generator code is not claimed as a shipped feature.
+Ordinary-input routes complete 4-2 (5032 updates, 22 kills, 1000 HP, strategy 13)
+and 5-5 (1867 updates, 7 kills, 1000 HP, strategy 0), with exact input/checkpoint
+replay and normal results continuation. Earlier failed pilot attempts are retained.
+One full 854x480 landscape-left replay of 4-2 passes at 59.43 presented FPS and
+matches simulation state, including 636 textured / 476 untextured worm death
+draws and results OK. The results screen now shows the defeat count alone, not
+an invalid ratio against reusable actor slots (for example, 22 / 10).
+G09 is complete for the shipped game's worm behavior. C01/G13/R02 and Q01/Q02
+remain open for other lifecycles, mixed-system scheduling, presentation and full
+original-device/campaign/co-op acceptance. These component comparisons are not
+proprietary phone SDK, complete camera, pixel/audio or whole-game parity claims.
+World version is 47; older full-world checkpoints/tapes remain preserved but
+incompatible. Normal progress/settings, translations and OpenDoJa are unchanged.
+Original crosshair restoration remains pending under R04, with exact atlas cells
+now recorded. Windowed testing only; no fullscreen or Internet acceptance.
+
+Worm source-fidelity update (r124): original Mgr3d bearings replace ideal atan2;
+matrix-combined death offsets retain original rounding. Pursuit clears pitch from
+the pre-collision height, not the bounced height. Suit ramming applies a fixed
+200 damage regardless of enemy defence. Home height is captured before the
+loader's terrain query; 18 original complete-loader cases verify that distinction.
+Original action/event, multi-frame order, contact and damage/drop comparisons
+pass: 6610 action/effect records, 1080 serial updates, 320 contacts, 16 hit cases.
+The separate original decision probe retains its 11700 worm cases. Desktop math
+is a pinned build-only reference, not a proprietary phone SDK numeric oracle and
+not a runtime dependency. Native 30/60/144/1000-presentation and death/checkpoint
+checks remain separate from original device, camera, pixel/audio comparisons.
+Focused ordinary routes 4-1 and 4-2 complete on unchanged authored resources and
+balance, with replay/checkpoint/result continuation. Final 4-2 uses existing
+evasive pilot strategy 12; earlier failed pilot attempts remain in build evidence.
+G09 stays open: 54 authored worms have 46 enable events, and 17 slots may be
+reused. Scripted lifecycle/emergence still needs original-source comparison.
+World version is 46; older full-world checkpoints/tapes stay preserved but are
+incompatible. Normal progress/settings, translations and OpenDoJa are unchanged.
+The original crosshair is explicitly pending under R04; its current circle/line
+reticle is still a placeholder. Windowed checks only; no fullscreen/Internet tests.
+
+UI restoration update: centered original title artwork, original arrow sprites
+and bottom description panel replace the desktop two-column title layout.
+Mission messages use MDT speaker portraits (or no portrait for text-only events),
+five-line pages and an original-rate typewriter reveal. Confirm first reveals the
+current page, then advances it. HUD is hidden during conversations. Development
+labels, aim traces and interaction diagnostics require the explicit Debug option.
+F1 still opens native settings; original functional HUD/co-op cues remain.
+World version is 45 for synchronized speaker metadata. Older full-world
+checkpoints/tapes remain preserved but incompatible; normal progress/settings
+are unchanged. PORT-CHECKLIST.md now contains unfinished work only; prior evidence
+remains in SVN/build reports. This does not complete whole-game UI fidelity.
+
+Entity placement / Chapter 3 update (r119): pickups and suits retain authored
+above-ground heights; all stage objects use the original scalar floor query.
+Radar and gameplay share runtime object positions. Focused complete-loader
+placement comparisons and checkpoint continuation pass.
+All FOUR Chapter 3 ordinary-input routes now complete with exact replay,
+checkpoint resume and result continuation. Mission 3-3's successful pilot arms
+itself from authored pickups before fighting/escaping; no resources or balance
+were changed to make it pass. C07 is verified, not the entire campaign/co-op.
+World version is 41; older checkpoints/tapes remain preserved but incompatible.
+Progress/settings, original assets, editable translations, OpenDoJa and server
+are unchanged. No fullscreen, desktop-mode changes or Internet acceptance.
+
+Enemy startup update (r118): live missions now use original initial heights,
+ground-query angles and Nevec/suit adoption instead of the generic reset pose.
+Runtime model loading follows converted enemy types. 288 complete original
+loader cases match focused native startup outputs and saved-state continuation.
+All 36 native enemy starts load/checkpoint; this is not campaign acceptance.
+Mounted Mission 3-1 still completes. Mission 3-3 and later body/collision fidelity
+remain open. Player/pickup/object/vehicle placement is not claimed by this change.
+Snapshot schema is now 40; older world checkpoints/tapes remain preserved but
+incompatible. Normal progress/settings, originals, translations, OpenDoJa and
+server unchanged. No fullscreen, desktop-mode changes or Internet acceptance.
+
+Spider terrain-angle update (r117): walking now uses the original distinct
+angle-producing ground query, including integer heights, last-triangle angle
+output and stored/interpolated yaw/pitch/roll. Attack/death scalar queries stay
+unchanged. Focused original/native terrain and checkpoint comparisons pass.
+Full body/collision/device visual fidelity and Mission 3-3 acceptance remain
+unfinished; the failed pilot route is not proof that mission is unplayable.
+Snapshot schema is now 39. Older world checkpoints/tapes remain preserved but
+incompatible. Ordinary progress/settings, originals, translations and standalone
+OpenDoJa unchanged. No fullscreen, desktop-mode changes or Internet acceptance.
+
+Spider death update (r116): fatal hits now enter the original source-clock
+sequence. The model freezes from frame 21 and disables at frame 28, with original
+sound timing and both small splash animations. Source poses, serial sequences,
+sound/effect lifetime and saved-state continuation match focused original calls.
+The existing windowed Mission 1 check records actual textured/frozen rendering.
+Surface/slope, whole effect-pool/device fidelity and Mission 3-3 remain open.
+Snapshot schema is now 38; older world checkpoints/tapes remain preserved but
+incompatible. Ordinary progress/settings, originals, translations and OpenDoJa
+are unchanged. No fullscreen, desktop-mode changes or Internet acceptance.
+
+Spider source-step update (r115): pursuit, pauses, lunge/recovery, emergence and
+generator child reuse now use explicit original callbacks with three native
+substeps. Source poses and movement interpolate independently of presentation.
+Small Akrid contact checks both players; suits ram for the original fixed 200
+damage instead of instantly killing spiders. Emergence immunity and zero-power
+contact reactions are retained. 459 original action samples, serial emergence,
+generator and real collision/damage comparisons pass. Full slope, spider death
+and effect fidelity remain unfinished. Mission 3-3 remains unresolved.
+Snapshot schema is now 37. Older world checkpoints/tapes remain preserved but
+incompatible; progress/settings and ordinary input tapes are unaffected.
+Translations, original assets, standalone OpenDoJa and server are unchanged.
+Only focused checks and windowed packaging; no fullscreen or Internet tests.
+
+Mantis source-step update (r114): entry, dash/approach, attacks and damage poses
+now follow explicit original callbacks, point-wall/gravity collision, strict turn
+snap and source action endings. Presentation interpolates their poses/movement.
+Mantis/Queen contact checks independently damage both nearby co-op players.
+744 original action samples, 63 turning samples and the expanded mixed-actor
+order comparison pass. Body tilt/slope and full original combat parity remain
+unfinished. Chapter 3 acceptance is partial: 3-1/3-2/3-4 complete; 3-3 remains
+unresolved and its checklist item is reopened. Failed attempts remain recorded.
+Snapshot schema is now 36. Older world checkpoints/tapes are preserved but
+incompatible. Progress/settings, translated resources, OpenDoJa and server are
+unchanged. No fullscreen, desktop-resolution or Internet tests.
+
+Enemy update ordering (r113): soldiers, both suit types and Cyclops now choose
+orders before actors move/fire. This preserves stable neighbour positions and
+prevents early shots from changing later decisions through shared random state.
+192 original mixed-group cases match native solo and guest actions, historical
+aim and exact RNG state; saved mid-step continuation also matches.
+All SIX Chapter 7 normal-control routes now complete, with exact input replay,
+checkpoint resume and result continuation. No cheats, balance or pilot changes.
+This closes the Chapter 7 route item, not full AI/campaign/co-op fidelity.
+Snapshot schema is now 35; older world checkpoints/tapes remain preserved but
+incompatible. Normal progress/settings, translations, OpenDoJa and server stay
+unchanged. No fullscreen, desktop-resolution or Internet tests.
+
+Suit decision update (r112): corrected repeated-action requests, crowd random
+draws and original float/truncated range checks. 384 original request/RNG cases
+match 768 native solo/guest contexts; nine range edges and checkpoint resume
+also match. Whole multi-actor scheduling and full AI fidelity remain open.
+Mission 7-5 now completes with normal pilot controls and result continuation.
+7-4 still exhausts T-ENG; 7-6 still fails. Chapter 7 is NOT fully verified.
+A short silent, windowed 7-6 check runs near 30 simulation Hz / 57 display FPS.
+Snapshot schema is now 34. Earlier world checkpoints/tapes are preserved but
+incompatible. Ordinary progress/settings, translations and OpenDoJa unchanged.
+No fullscreen, desktop-resolution changes, campaign sweep or Internet tests.
+Build-only Java probes are not required by or included in the distribution.
+
+Paused weapon-clock update (r110/r111): tutorial/result waits now advance suit-arm
+counters and ordinary weapon readiness/flash clocks without advancing mission
+time, living-player motion, ammunition, health or T-ENG. Machine/missile/energy flashes last
+two source samples; plasma lasts one. Snow and unrelated effects remain frozen.
+The original frame comparison now covers 320 serial suit-arm samples plus 64
+paused on-foot/vehicle readiness/flash samples. Mid-pause checkpoint restore
+and resume match. The real 8-5 intro records 1 active update versus 90 weapon
+updates over three seconds; its low active Hz is an intentional dialogue pause,
+not a gameplay performance measurement. The 8-5 route still completes; 7-6 does not.
+Snapshot schema is now 33. Old world checkpoints/tapes are preserved but
+incompatible. Progress/configuration, translations and OpenDoJa remain unchanged.
+Full scene/input/device parity remains open. No fullscreen or Internet tests.
+
+Enemy-suit arm update (r109): integer source-frame counters now own each arm's
+ready/muzzle latches, replacing floating cooldowns. Drawing keeps the original
+pre-counter sample. New-suit flashes stay attached to their moving arms and
+last two source samples instead of lingering as free-floating effects.
+The original renderer has no old-suit muzzle entries; that omission is retained.
+240 serial original frame/request samples and mid-frame checkpoints match.
+The short windowed 8-5 scene draws 84 attached flashes at about 30 simulation
+Hz / 58 displayed FPS. Ordinary-input 8-5 completion still passes; 7-6 remains
+unresolved. Full AI, paused-clock and device-visual fidelity remain open.
+Snapshot schema is now 32. Old world checkpoints/tapes remain preserved but
+incompatible; ordinary progress/settings, translations and OpenDoJa are unchanged.
+No fullscreen or Internet tests. Java adapters are build-only, not in the ZIP.
+
+Enemy-suit body-contact update (r108): contact now requires the original
+strict 275-unit 3D range and 100-unit height difference. New suits use authored
+power_1; old suits subtract 500 HP while recording authored power_1 for ranking.
+Both cause the recovered heavy reaction; ridden suits take no such body damage.
+Nearby co-op partners are checked independently, not only the nearest AI target.
+50 original contact cases match 100 native solo/guest contexts, including lethal,
+zero-power, blocked and mounted cases. Simultaneous partner contact and exact
+mid-reaction checkpoint resume pass. This is not full hurt/AI/campaign fidelity.
+The ordinary-input 8-5 pilot still completes; 7-6 remains unresolved.
+Snapshot schema is now 31. Old world checkpoints/tapes remain preserved but
+incompatible; ordinary progress, configuration and translated assets are unchanged.
+No fullscreen/desktop-resolution changes or Internet testing.
+
+Enemy-suit awareness/watch update (r107): old suits now keep the source's
+alerted range latch instead of losing awareness due to an invented pitch test.
+Scripted old-suit look-around and new-suit idle now use recovered counters,
+samples and ending rules; they are not added to the normal random action table.
+132 original idle/watch cases and 336 old-suit awareness cases match focused
+comparisons. Native players remain independent: an original suit routine's
+unrelated overwrite of the global player animation is deliberately excluded.
+Mission 8-5's ordinary-input completion still passes; the 7-6 pilot still dies.
+The live 7-6 windowed scene runs near 30 simulation Hz / 57 displayed FPS.
+Snapshot schema is now 30. Older world checkpoints/tapes remain preserved but
+incompatible; normal progress/configuration and translated resources stay intact.
+Full AI/campaign/device fidelity and Internet acceptance remain incomplete.
+
+Enemy-suit jump update (r106): recovered takeoff, gravity, wall recoil,
+landing timing, held/interpolated poses and original snow plumes replace
+the prototype jump. Focused original-method comparisons cover 108 collision
+cases, 1,792 jump states and 136 serial source frames, including missing floors.
+An ordinary-input 8-5 pilot completes using an authored weapon pickup; exact
+recorded-input/checkpoint replay and result continuation pass. An eight-second
+windowed live scene runs at about 30 simulation Hz / 60 displayed FPS.
+This is not full AI, campaign or original-device visual acceptance. No Internet
+or fullscreen tests. Snapshot schema is now 29: older world checkpoints/tapes
+are preserved but incompatible; ordinary progress/settings remain unchanged.
+
+Enemy-suit movement update (r105): normal old/new suit movement now resolves
+the original point collision/gravity/recoil instead of a prototype cylinder,
+then advances smoothly at 30 Hz. The old approach keeps both collision calls;
+normal pose samples, action endings and moving-shot origins are recovered.
+1,984 original supplied-state movement cases and mid-motion checkpoint resumes
+match. Jump/look and remaining AI/visual acceptance are not claimed complete.
+The 7-6 scene renders and exits cleanly; two ordinary-input pilots still die.
+Snapshot schema is now 28. Older world checkpoints/tapes are preserved but
+incompatible; ordinary progress/settings/assets/translations remain unchanged.
+
+Soldier awareness/pose update (r104): awareness now follows the original range/
+hit latch instead of inventing an elevation-based loss. Stationary fire keeps
+its preceding body animation, frame and draw facing, as the source does.
+336 original awareness cases and 60 original stop/watch/fire pose cases match
+the focused native comparisons; mid-action checkpoint resume also passes.
+The authored 7-4 scene renders and exits cleanly in a short windowed check.
+Full AI/campaign and original-device visual acceptance remain incomplete.
+Snapshot schema is now 27; older world checkpoints/tapes remain preserved but
+incompatible. Normal progress/configuration/assets/translations are unchanged.
+
+Soldier movement update (r103): moving soldiers now use the original point
+collision, gravity and 70-unit wall recoil rather than the prototype cylinder.
+Source movement endpoints advance smoothly over three 30-Hz updates; fire
+follows the resolved endpoint. Forty-eight original supplied-state collision
+cases, native mid-recoil checkpoint continuation and focused combat/network
+state regressions pass. Full soldier AI/campaign fidelity is not yet accepted.
+Snapshot schema is now 26. Old full-world checkpoints/tapes remain preserved
+but incompatible; ordinary progress, settings and translations are unchanged.
+The affected Chapter 7-4 pilot remains unresolved (10 kills, 710 HP, no heat).
+This is not a completed-port release. No Internet or fullscreen test was run.
+Minimal developer package command:
+  powershell -File native-engine\build.ps1 -Locale en-US -SkipAssets -Targeted -TargetedArea soldiers
+
+Settings UI verification (r102): real Player1/Player2 tab and Save-button
+interactions preserve independent schemes, FOV, IDs and unknown fields. The
+actual Stop local server button closes both the game and management listeners.
+Current co-op/Versus launcher buttons also connect two independent profiles.
+The lobby checker now waits for its exact live children instead of killing a
+late guest when the parent finishes before the guest writes its report.
+I06 (unified settings/launch/profile/server flow) is verified. This is not a
+fresh full gameplay, rematch/death/revival/failure or Internet matrix. Existing
+gameplay rules, schema 25, translations and OpenDoJa remain unchanged.
+Additional focused developer commands:
+  powershell -File native-engine\test-profiles.ps1 -Tabs
+  powershell -File native-engine\test-server-panel.ps1
+  powershell -File native-engine\build.ps1 -Locale en-US -SkipAssets -Targeted -TargetedArea settings
+Launcher integration update (r101): actual local-test buttons now have an
+optional end-to-end verification path instead of proving only lobby admission.
+Two isolated clients finish guest-only Mission 1 co-op and a normal 90-second
+Versus match, then continue results. Both histories, independent IDs/configs,
+co-op unlocks and unchanged single-player ranks/unknown fields are checked.
+Native history loader/details accept all four actual result files without
+changing their bytes. Existing windowed history UI navigation checks also pass.
+Versus network/result/history integration (V05) is verified; original actor/rule
+fidelity, rematch, complete death/revive/failure and other checklist gaps remain.
+This is local testing, not Internet acceptance. No gameplay/schema (25), asset,
+translation or OpenDoJa change. Previous route proofs remain historical unless
+their executable hash matches this release; no campaign-wide refresh is claimed.
+Focused developer commands (existing lobby-only mode remains the default):
+  powershell -File native-engine\test-local-launcher.ps1 -Mode coop -Gameplay
+  powershell -File native-engine\test-local-launcher.ps1 -Mode versus -Port 27942 -Gameplay
+  powershell -File native-engine\build.ps1 -Locale en-US -SkipAssets -Targeted -TargetedArea launcher
+Soldier death update (r100): pose dispatch starts at frame zero, and the body
+is removed at source frame 18 rather than the nominal action-duration end.
+Frames 15-17 render the body and attached weapon without texture sampling,
+restoring the original freeze material flag. Normal actors keep their usual
+textures. No new snapshot fields/schema (25) or damage/ammunition rules.
+All 19 original DNevecDead supplied-state calls match 38 native solo/co-op
+pose/material/removal/checkpoint cases. The three-second windowed fixture
+submits 91 textured and 18 frozen soldier draws as well as all 13 effects.
+These are component/submission checks, not original-device pixel parity or
+complete soldier AI acceptance. The affected 7-4 normal-input pilot still dies
+(13 kills, 4,644 updates), with exact replay/checkpoint continuation. C11 and
+the broader port checklist remain open; older route reports are historical.
+Common height update (r99): ordinary on-foot gameplay now uses the recovered
+integer height/foot-offset rule, as suits and incapacitated pilots already do.
+It retains the original no-floor behavior and advances through three real
+30-Hz positions per 100-ms endpoint. Guest prediction uses the same step,
+instead of a different gravity solver. Data Post approach no longer resnaps
+height through the prototype horizontal solver. Area transfer clears the old
+fall plan and applies the mission foot offset, without reviving the partner.
+Eight foot and sixteen suit fall/rate/offset/checkpoint cases pass; guest
+movement matches authority on the two focused fall cases. These are native
+source-derived checks, not whole original on-foot physics acceptance.
+Current normal-input routes pass 1-1, 2-1/2-2/2-3, 3-1 and 7-1/7-2/7-3.
+Mission 7-2 completes in 6,868 updates, with replay/checkpoint/result OK.
+The refreshed pilots die in 7-4/7-5/7-6; Chapter 7 remains incomplete. Failed
+pilots do not prove those missions unplayable. See current verification files;
+older successful routes below remain historical. Wall/slope/initialization,
+remaining actor fidelity and broad campaign acceptance are still unfinished.
+No new fields/schema (25), settings or translation/preservation changes.
+Held-action update (r98): Anchor and Grenade retry while held, after their
+normal action/recovery locks. Swap/Pickup, reload, quick turn and revival stay
+single-press. Released requests do not fire later. Authored anchor restrictions
+now apply: Chapter 2 disables anchoring. Its disabled request still blocks
+lower-priority actions, retaining an energy charge rather than firing it.
+Grenade priority is resolved before landing, avoiding grenade+gunfire in one
+update. Repeat throw timing retains the 13-source-frame action lock.
+144 supplied-state calls to the untouched original request method match Native
+selection. All 36 mission flags and normal-input routes 2-1, 2-2 and 2-3 pass,
+including exact recorded-input/checkpoint continuation and results. No broad
+campaign or display matrix was rerun. Mission 7-2 remains unresolved; older
+route evidence is historical, not current acceptance. Schema remains 25.
+Player launch update: collision rays now use the original camera-based start,
+separate from the visible gun/suit muzzle. On foot the start is camera plus
+100 forward aim units; mounted shots use player X/Z at camera height plus
+that displacement. Free-aim direction uses a 4096-unit camera target. Auto-aim
+still converges at the native retained target point. Simulation and rendering
+share the existing native camera policy, which is not full original-camera
+parity. The primary suit's unrotated muzzle-offset quirk is retained.
+Twenty-four launch-axis, eight muzzle-offset and two actual low-cover shot/
+checkpoint cases pass, using native float normalization, not original device
+numeric verification. Damage/ammo/collision rules and state schema 25 stay
+unchanged. Mission 7-2 automated completion remains an acceptance gap.
+Vital Suit transitions: boarding retains the player's position instead of
+teleporting to the parked suit, adopts its facing and clears leftover damage
+immunity. Exit returns directly to idle, without a fake ground-pickup animation.
+Sixteen original right-soft-key callbacks verify those supplied-state outputs.
+Destroyed suits keep falling during the full death animation. In co-op the
+incapacitated pilot also settles to ground afterward, without accepting input
+or self-reviving. Four host/guest/type cases pass checkpoint continuation.
+Post-landing one-press revival also passes with full HP, 300 T-ENG and no extra
+reviver cost. Route verification is incomplete: 2-3 and 3-1 complete, but the
+7-2 automated pilot either dies or stalls. Chapter 7 acceptance is reopened;
+see startup-routes-verification.json. A failed pilot-only visibility experiment
+was removed; no gameplay rules were weakened to force mission completion.
+See enemy-trigger-verification.json for adapters and excluded original-runtime
+behavior. Broader vehicle collision/state fidelity remains open. No new state
+fields/schema change (25); full-world checkpoints remain engine-bound.
+Vital Suit gravity update: suits can leave a ledge and descend instead of
+snapping instantly to lower ground or refusing to move. Height uses the common
+original integer/foot-offset rule and source gravity, with intermediate 30-Hz
+steps and grounded/airborne pose changes. Missing original floor data retains
+height rather than inventing a floor. Mission boundaries keep pilot and suit
+positions together. This does not finish original wall/slope/body-state parity.
+Sixteen focused native fall/rate/offset/checkpoint cases and ledge/no-floor/
+boundary checks cover integration; no whole original DriveOnMain comparison.
+Normal-input routes pass 2-3, 3-1 and 7-2 with replay/checkpoint/result OK.
+7-2 requires the existing evasive pilot strategy; three direct-route failures
+remain in startup-routes-verification.json alongside the successful route.
+State schema is now 25 to retain in-flight vertical state. Previous full-world
+checkpoints/tapes remain preserved but incompatible. Progression saves,
+settings, translations and standalone OpenDoJa remain unchanged.
+Vital Suit pose update: backing up reverses the original 16-frame walk cycle;
+idle/moving transitions restart the cycle, and idle uses the original two
+frames. Relative body/aim bearing selects the original directional poses.
+Airborne pose selection distinguishes old/new suits; firing/hurt/death clips
+clamp rather than loop. This does not finish vehicle ground/fall physics.
+462 original pose outputs and native authored-mesh interpolation/checkpoint
+checks cover this change. See enemy-trigger-verification.json for boundaries.
+State schema is now 24 to retain the actor's reverse-motion flag. Older full
+world checkpoints/tapes remain preserved but incompatible. Progression saves,
+settings, translations and standalone OpenDoJa are unchanged.
+Health/T-ENG update: recovery now uses the original source-frame bursts:
+20 HP for 2 T-ENG after more than 12 elapsed source frames since damage.
+Idle depletion is 0.45 T-ENG on foot / 1 T-ENG mounted per source frame.
+Heat collection precedes depletion and recovery, after combat damage; damage
+cancels recovery. Co-op actors keep independent recovery state and downed
+partners cannot recover without revival. 540 original supplied-state calls
+and focused native integration/checkpoint cases cover this change, not full
+original combat acceptance. See enemy-trigger-verification.json for scope.
+State schema is now 23. Older full-world checkpoints/input tapes are preserved
+but incompatible; ordinary progression saves, settings and translations remain.
+Authored vehicle starts restored: Missions 3-1 and 7-2 now start in their
+Vital Suit, retaining the authored player position/bearing and independent
+player/suit resources. Co-op mounts only the host; the guest starts on foot.
+256 original selection predicates, native checkpoint continuation and two
+short windowed boots pass. Both affected missions also complete through
+normal controls, exact input/checkpoint replay and result continuation.
+See vehicle-startup-verification.json and startup-routes-verification.json.
+This is partial vehicle fidelity, not full original startup/visual parity.
+Schema remains 22; existing progression, translations and OpenDoJa unchanged.
+Vehicle-entry update: suit entry is no longer treated as a permanent visit
+flag. It stays latched while riding, then clears when the dismounted player
+can select that suit again. Reboarding notifies again at the original script
+rate. Selection now matches the original grounded/non-anchor requirement and
+strict horizontal distance below 300 (no invented vertical-distance test).
+128 original no-input selection/signal cases match native behavior; real
+native mount/exit/reboard presses and checkpoint continuation also pass.
+See enemy-trigger-verification.json for scope and build-only SDK adapters.
+Full vehicle/input/mission acceptance remains open. Schema remains 22.
+Object-toggle update: script type 6 now changes only object enable state;
+disabling/re-enabling a region no longer clears its entry latch or causes a
+duplicate entry event. Disabled objects preserve the latch even if players
+move across their boundary. Re-entry after an enabled condition clears still
+works. Original enable values other than 1 disable the object. 192 original
+object-toggle/entry calls and the existing 1,024 enemy-trigger calls match
+native dispatch/snapshot continuation. See enemy-trigger-verification.json.
+Schema remains 22; no progression, configuration or translation changes.
+Enemy hit-trigger update: MDT type 4/subtype 0 now receives the original-style
+consumable hit latch. This is a damage notification, not a spawn/arrival event.
+Multiple hits coalesce; later hits can notify again. Pending hits survive
+disabled triggers, reused slots and authoritative snapshots, including valid
+fully defended hits. 1,024 original trigger calls match native dispatch.
+See enemy-trigger-verification.json for the supplied-state oracle's scope.
+Schema is now 22. Older full-world checkpoints/tapes remain preserved but are
+incompatible; ordinary progression, profiles and translations are unchanged.
+Enemy-trigger update: specific guardian death events now fire on downing, not
+after its long disappearance/recovery period. Later downs can notify again.
+Other archetypes retain delayed death notification. Enemy-count/death/all-empty
+triggers run at the original source rate, and all-empty checks use the original
+third empty call. 768 actual original trigger calls match native dispatch and
+partial snapshot continuation. See enemy-trigger-verification.json. Other MDT
+branches/full campaign timing remain open. r88 retained schema 21/progression.
+Enemy-suit death update: restored the old/new suits' three/five explosion
+sequences and original disappearance frames. Death animations start at source
+frame zero. The original frame-3 blast at world origin is retained explicitly.
+152 original death poses/effects match 304 native solo/co-op cases; ordinary
+damage-driven sequences are presentation-rate independent. See the current
+enemy-shot-verification.json for adapters/exclusions. Freeze material, boss-bar
+timing and broader enemy/mission fidelity remain open. r87 retained schema 21; full
+world checkpoints are build-bound. Progression/configuration are unchanged.
+Guardian effects update: downed Training/Versus Cyclops now emit the original
+medium explosion and short fire flashes, not snow plumes. Local effect offsets
+rotate with the guardian and retain the source RNG/update cadence. Sixty actual
+original-code cases match 120 native solo/co-op cases, including snapshot
+continuation. One three-second windowed fixture submits all 13 effect kinds.
+See cyclops-shot-verification.json and effects-verification.json for scope and
+SDK adapters. These do not establish complete original-device visual parity.
+Anchor update: the placeholder line is now the original six-unit textured
+ribbon, using effect atlas pixels 240..243 and half blending. It stays attached
+to its captured launch position/orientation during the pull, rather than moving
+with the player's feet. Both players' launch poses survive snapshots/checkpoints.
+The anchor revision introduced schema 20; r86 introduced schema 21 for the
+expanded effect state. Older full-world checkpoints/replay tapes are preserved
+but incompatible. Ordinary progression saves/configuration are unchanged.
+Focused geometry/traversal/codec checks and one short windowed anchor run cover
+this change; see anchor-render-verification.json. Full anchor/visual parity is
+still open. No fullscreen or Internet testing was performed for this update.
+Fog update: terrain/models/posts retain mission fog, but original-style effect
+passes (sprites, T-ENG, pickups, anchor cables and snowfall) now disable it.
+The next geometry pass reinstates fog explicitly. Eleven GPU pixel checks and
+a short windowed mission verify the boundary. No gameplay framebuffer readback
+was added. This is not original-device visual parity; see fog-verification.json.
+Enemy muzzle follow-up: suit shots/effects now include the original 30-unit
+forward offset as well as +/-150 lateral and 390 vertical, with recovered
+fixed-point rounding. Sixteen isolated original transform cases and 32 actual
+native host/guest shot origins agree. Native placement uses the actor's facing;
+it does not reproduce shared scratch-matrix or terrain-height rotation quirks.
+Full moving-pose/matrix parity remains open; see enemy-shot-verification.json.
+Enemy firing update: suits now use historical feet targets; soldiers retain
+their +150 target height. Requests/history sampling share the original-rate
+boundary, with the recovered soldier firing gate and suit arm phase. Invented
+range/MDT-power firing restrictions are removed. Soldier/old-suit/new-suit
+obstruction policies are separate; emitted projectiles still hit stage geometry.
+432 original request/target cases match 1,728 native host/guest simulations.
+This does not establish complete muzzle/matrix/actor-state parity. See the
+packaged enemy-shot-verification.json for the explicit oracle adaptations.
+Cyclops update: Training/Versus guardians now aim at the selected player's
+recorded feet position without an invented 120-unit upward offset. Soldier
+aiming is unchanged. Original low shots can still miss the original box's
+omitted face regions; these are preserved, not filled by larger hitboxes.
+The focused original-code check compares 36 aiming segments, 72 native host/
+guest shots, 72 cooldown paths, 200 player/suit box queries and two subdivided
+projectile paths. See cyclops-shot-verification.json for adapter/scope details.
+This does not claim full Training/Versus or Internet acceptance.
+Weapon swap update: Pickup keeps the current carried weapon for 200 ms before
+switching, and retains the original 500-ms action duration. Damage cancels a
+pending switch; a spent bullet weapon is removed only after it commits. Accepted
+swap/anchor/grenade actions cancel energy charge without firing a release shot.
+The build-only original state-20 comparison covers 96 slot/timing states; it is
+not full player-state or ground-pickup acceptance. Focused player/codec checks
+also cover interruptions and independent two-player pending switches.
+Pickup follow-up: carried switches use action 23 and ground pickups action 44,
+starting at authored frame 1. Holstered ammo collection no longer reloads that
+weapon's magazine. A new second weapon clears the old spent bullet-weapon slot;
+full-capacity bullet/grenade pickups are consumed with capped resources.
+CURRENT snapshot/checkpoint schema: 22. Older full-world checkpoints/replays are
+preserved but incompatible; ordinary progression and configuration remain usable.
+Both online peers must use the same build. Schema-17 notes below are historical.
+The package includes hash-matched weapon-swap-verification.json evidence.
+The expanded inventory comparison matches 708 original states and 590 poses,
+including ground pickups and capped grenade merges, without starting graphics.
+Launcher/profile follow-up: opening Advanced settings now synchronizes its
+profile tab with a profile selected through the original-style game menu, rather
+than silently restoring the old tab's save/configuration. Ordinary tab clicks
+still switch profiles. The developer model preview is now opt-in under Models;
+it no longer draws a gray weapon behind ordinary settings/connection controls.
+Two short isolated checks click the actual Local Co-op/Versus buttons and start
+two real C++ clients. Both must reach authenticated lobbies, retain independent
+IDs and use only windowed display. The check injects SDL button events with
+context-local pointer coordinates; it never moves the OS cursor or forces game
+state. Reports are local-launcher-coop/versus-verification.json in the package.
+These are launcher/lobby checks, not complete matches or Internet acceptance.
+Local-pair launcher update: Test Local Co-op/Versus no longer waits on HTTP
+status calls in the UI thread. It checks the requested loopback port, opens
+Player1, then opens Player2 only after a fresh compatible one-peer registration.
+Busy/incompatible/public listeners and changed game modes are rejected. Address,
+profile and conflicting host/join actions are locked while startup is pending.
+Stop waiting for profiles cancels the pending sequence, not any game windows
+already opened. Stop local server remains the explicit server shutdown action.
+Cancellation, timeouts and old-port responses cannot launch late/duplicate guests.
+These focused checks do not replace complete local-pair match-flow acceptance.
+Blast update: Queen lower regions now stay at their original absolute heights
+(-165/-298), with the truncated authored head point and strict radius boundary.
+Ordinary enemies keep the original inclusive boundary. Distance comparisons
+retain source float arithmetic. The actual grenade path is checked just inside,
+at and outside the Queen's lowest boundary; NPC charged blasts retain their
+ownership restriction. Player radii, self immunity and Friendly Fire are unchanged.
+2,448 original grenade/charged enemy decisions are compared in the existing
+projectile suite. The fixture uses default authored Queen/spider banks, explicit
+quarter-turn/zero-root translation adapters and an initial radius of 800 per case.
+It disables original player/audio paths and does not prove arbitrary device math
+or whole-mission damage ordering. All 174 original spider root frames are zero.
+Native blasts do not inherit the original mutable radius from a preceding blast.
+No checkpoint/config fields changed; schema remains 17.
+Projectile update: enemy selection distance and the visible impact position are
+now separate, as in DriveBullet. Generator boxes use source center +50 and
+150-unit half-extents, rather than the enlarged native box. Spider/generator,
+soldier and suit impacts use their recovered effect/priority points. The Queen's
+fixed-height body regions are no longer translated twice. Snapshot schema stays
+17; this change adds no saved fields. Match the engine build for online play.
+Projectile follow-up: suit types 22/31 now retain the source fallback sphere
+at center +200, including competition with the box's priority. The previous
+fixture added an extra 180 degrees to native yaw; corrected runtime-yaw matching
+and four quarter-turns exposed and fixed reversed spider/generator impact offsets.
+The Queen head vector is truncated before rotation, as in Mgr3d.transform.
+2,592 original DriveBullet dispatch cases compare hit/miss, chosen enemy,
+impact and damage request, including the original Queen default authored bank.
+The fixture explicitly adapts continuous sphere arithmetic and quarter-turn
+matrices/fixed conversion. It does not claim original sphere numeric parity,
+arbitrary device matrices or full combat acceptance. The earlier 448-case
+selection report is superseded, not carried forward as current proof.
+Auto-aim update: Toggle Aim now cycles the original persistent target list.
+Hold Move Camera for manual aim; releasing it restores automatic aiming.
+Targets use authored spider tracks and recovered per-enemy positions/ranges,
+not a fresh nearest-target heuristic on every tick. Short cycle taps are kept
+until the next original-rate targeting update. Enemy boxes now use the same
+recovered source face routine as player/suit projectile regions.
+Checkpoint/snapshot schema is now 17. Older checkpoint files are preserved
+under their original versioned names, not silently upgraded or overwritten.
+Builds must match for online play. Single-player progress/config remains usable.
+Combat update: NPC/Friendly Fire bullets now use original on-foot and suit
+hit regions instead of small torso spheres. Recovering players do not consume
+bullets while immune. Projectile stage hits use authored ground/visible-wall
+queries and integer-distance priority, excluding upper/player-only barriers.
+The original box routine's non-solid face regions and tie rules are retained;
+enemy boxes now use the recovered routine alongside authored target generation.
+Sphere arithmetic is intentionally continuous for 30-Hz collision. An untouched
+HitSp call reports a false hit for a 133-unit segment 1000 units from a 250-unit
+sphere, while its 399-unit equivalent misses. Native tests reject both and retain
+actual hits across segment subdivisions. Complete camera/projection gates and
+full original-runtime combat parity remain open; this is not full acceptance.
+Combat-only packaging: -SkipAssets -Targeted -TargetedArea combat runs one
+original-box/bullet-selection/projectile and target-slot comparisons, focused authored-track,
+input/suit/session/co-op checks and one windowed Mission 1 combat run, plus
+normal packaging safety. The box reference oracle uses
+the untouched game method with an explicit axis-normal shim for SDK no-op
+vector methods; it is not an original graphics/device comparison.
+Online Play -> Records now uses original-artwork panels, not a development table.
+Up/Down selects a match; Left/Right changes All/Co-op/Versus/Training; Confirm
+opens readable player statistics and build metadata. Left/Right pages details;
+Page Up/Down, mouse wheel and page arrows page the list or details. Back returns
+from details to the list before closing. Mouse selects a row; click it again
+to open details. Each profile still retains its latest 500 local results.
+Click Search or press /, type a date/mission/mode/outcome, then Enter/Escape.
+Search is case-insensitive for Latin text, supports comma-separated terms and
+-excluded terms. Backspace removes a whole UTF-8 character; Ctrl+Backspace or
+Clear clears the query. History is read-only and never changes SP rankings.
+History-only packaging uses -SkipAssets -Targeted -TargetedArea history: one
+storage/navigation suite, two short windowed UI checks and packaging safety.
+Help now uses the original orange/black artwork instead of development widgets.
+Up/Down selects Controls, Campaign, Online or the historical phone manual;
+Left/Right or Confirm pages through the text. Mouse tabs/arrows/wheel also work.
+Back returns to the caller. Bindings reflect the active device, orientation and
+Type A/B scheme. The complete manual is paginated, not squeezed into one box.
+Help-only packaging: add -TargetedArea help to -SkipAssets -Targeted. It runs
+the menu/reader unit suite, two short windowed Help checks, and packaging safety;
+it reuses the unchanged server binary without claiming fresh server acceptance.
+Server/launcher update: Advanced now shows live, non-blocking local server status,
+actual listener/LAN/external addresses, UPnP state and probable/unknown CGNAT.
+Copy buttons expose addresses and a reviewed, port-specific firewall command;
+no firewall/router commands run automatically. Public and loopback-only server
+modes cannot silently reuse each other's listeners: stop before changing mode.
+UPnP-disabled servers still report their bound/LAN address without router probes.
+Development packaging can use:
+  powershell -File native-engine\build.ps1 -SkipAssets -Targeted
+This runs only direct-server/management/panel checks plus packaging/font safety,
+not the campaign, original-code or full rendering suites. build.json records
+this narrower scope; stale reports are not represented as current acceptance.
+r66 UI work: original title labels, orange/black frames, background, character
+portrait, area previews, mission thumbnails and rank sprites now drive native
+title/area/mission/Online/basic Options navigation. Dialogue/results use the
+same artwork instead of development windows. Text wraps, fits and clips.
+Game Start -> area -> mission. Use arrows/D-pad or left stick; Confirm or
+Attack/Inspect selects; Back returns. Mouse selects/clicks; F1 opens Advanced.
+Basic Options saves sound, device/Type A/B, presentation cap and VSync per profile.
+Online -> Points Duel or Campaign Co-op uses the retained connection panel
+until connected; the host then selects a mission or starts the duel. Carrier
+Website/membership workflows are not restored. Training/Records remain available.
+This is a native reflow, not pixel-identical original menu acceptance. ImGui
+still supplies batched 2D text/image drawing. Advanced/connection settings
+still use its widgets; their final original-style conversion remains pending.
+r65 work: Cyclops source decision branches and committed action timing replace
+the simplified wandering/open-close timer. Closing remains vulnerable; the
+guardian starts vulnerable, hovers, moves/retreats and rights itself after its
+down wait. Native body targeting/effects still need broader original parity.
+State/checkpoint schema 16 retains partial Cyclops actions; older files remain
+untouched and cannot be resumed by a different build.
+r64 work: original directional knockdown/death poses, fixed-point worm movement
+and death descent, input focus/remapping/device-selection fixes, full capture
+wizard regression and original score/rank arithmetic comparisons.
+Use "Export shareable diagnostics" in settings to generate
+diagnostics/shareable-report.json beneath the active profile. This contains
+allowlisted crash/hang events, exception/module offsets, GPU/build information
+and display settings. It excludes raw logs, profile IDs, addresses and tokens.
+Do not send config/save files or unreviewed engine/server logs as diagnostics.
+
+r63: retained-world reconnect for co-op and Versus; the same partner profile is
+required, and a new transport/mission epoch discards old inputs and events.
+After an unexpected disconnect, both games pause. Open F1/settings on each:
+1. Host chooses "Reconnect retained match" first.
+2. Guest chooses "Reconnect retained match" using its original profile.
+3. The host automatically resumes the retained mission after the guest loads.
+Health, T-ENG, inventory, downed state, scripts and results are not reset.
+This requires both game applications to remain open. If the host application
+was closed, co-op can use "Rehost saved co-op checkpoint", then join with the
+guest; this restores the last saved checkpoint, not unsaved in-memory progress.
+Closing a Versus application requires starting a new duel.
+Reconnect profile IDs identify the intended partner; they are not passwords
+or Internet identity authentication. Use this direct-IP build with trusted testers.
+reconnect-verification.json records matching-build delayed TCP recovery cases;
+these are loopback impairment tests, not separate-network Internet acceptance.
+
+All 36 single-player and all 36 co-op normal-input mission routes complete.
+Both input streams, full-state replay/checkpoints and either-player result
+continuation are verified. All co-op tapes also pass 30-Hz binary-framed world
+snapshot/prediction equality. This is not original-game fidelity/Internet acceptance.
+Profile import/duplicate IDs, controller capture hot-plugging, real crash logging
+and full 16-MiB TCP checkpoint transfer have additional regression coverage.
+Automated display tests are WINDOWED ONLY; they do not change desktop resolution.
+Latest verification adds original-code comparison of all 36 mission advances,
+including final success returning to mission selection 1-1. Failed missions keep
+their retry selection; no campaign progress/rank reset is performed.
+Build-only test-replay.ps1 replays normal controls in the actual rendered game,
+compares simulation state, and checks result/menu continuation at 30, 60 and
+uncapped presentation. Packaged replay-verification.json records matching-build
+evidence or explicitly says it is unavailable. These are native consistency
+checks, not full original-game or Internet acceptance.
+Player walking, mounted movement and Data Post approach now use the original
+invisible/player body walls separately from visible camera/projectile geometry.
+Invisible barriers remain solid. This is not full collision/slope/ceiling parity.
+Mission 1 now has combat, ground-spider AI, damage/death, machine-gun reloads,
+grenade pickups/throws, T-ENG drops/regeneration, recovered dialogue/triggers,
+success/failure results, retry and return to menu. Mission 2 adds nine spiders,
+three Data Posts, interaction/raising animations, a 200 T-ENG reward per post,
+original event-flag objectives and separate mission results. Missions 3/4 include
+linked Genessa generators and the first
+Chryatis boss encounter, original script objectives, exits and results.
+All 36 campaign missions and eight worlds can now be loaded, with development
+implementations of their enemy families, Vital Suits, weapons and script types.
+This is NOT full campaign acceptance: enemy path/weak-point/claw behavior,
+vehicle combat/traversal fidelity and original UI remain unfinished.
+Native direct-IP co-op and Versus are integrated but still under validation.
+Soldiers now use recovered detection, squad decisions and timed actions instead
+of the generic chase loop. Full upper-body aim/reaction parity remains pending.
+Enemy suits use recovered approach/retreat/strafe and firing decisions. Chapter 8
+new suits can jump and recover on landing. Original limb/collision fidelity and
+original-state parity remain pending; this is not a finished-port claim.
+Missions with low starting HP retain that starting value, but regeneration and
+revival use the original separate 1,000-HP maximum. A nearby one-press rescue
+takes priority over automatic reload when the magazine is empty.
+Native checkpoint schema 16 preserves these states in separate versioned files;
+older checkpoint files are retained, not overwritten or silently reinterpreted.
+A loadable world or forced script completion is not proof
+that its normal route can be completed.
+See routes-verification.json for this build's ordinary-input route count. Any
+unresolved routes remain unaccepted; original-fidelity/final acceptance remain open.
+coop-routes-verification.json records the independent two-actor input routes.
+campaign-sync-verification.json records framed full-world equality, not sockets.
+profile-verification.json records actual isolated profile startup/import checks.
+Route verification includes deterministic recorded-input/checkpoint replay,
+not original-game or Internet acceptance. See routes-verification.json.
+Quick turns ease through genuine simulation poses using recovered on-foot and
+Vital Suit angle rules, rather than snapping instantly. Old checkpoint files
+remain intact; testers must use the same build on both ends of a match.
+Unconfirmed display modes cannot be saved through other settings buttons.
+Repeated previews retain the last confirmed mode; Keep, Revert and a 15-second
+countdown are shown. Closing during a preview keeps other settings edits while
+retaining the confirmed resolution in the saved profile.
+Fullscreen recovery also restores a minimized window before resizing it.
+An isolated, namespace-adapted original-game recording verifies quick-turn
+direction and the three original 100-ms turn endpoints. This caught and fixes
+the reversed turn direction in r53; it is not full original-game parity.
+Entering either copy of a mandatory single Vital Suit now activates its shared
+co-op mission objective, including when only the guest is alive.
+Missed anchor shots now use recorded integer flight endpoints and fixed-direction
+retraction. The committed shooting/recovery action lasts the original 1.2 seconds
+instead of releasing early. Intermediate motion remains 30-Hz/interpolated.
+Hooked pulls, aim selection and the remaining anchor states are still under
+original-runtime comparison; this does not claim complete traversal fidelity.
+Grenades now use the original hand offset, integer launch heading, stepped
+gravity, authored visible-wall/ground collision, bounce direction and fuse
+states. Thirty-Hz intermediate poses and partial-step checkpoint continuation
+are retained. Two actual original-game recordings compare 21 poses each,
+including wall redirection, sloping-ground landing and explosion/disable states.
+See grenade-reference-verification.json for matching-build evidence. Comparison
+uses the recorded launch orientation; arbitrary body slopes/aim selection and
+all combat conditions are not claimed as fully verified original parity.
+grenade-route-verification.json separately tests a normal Mission 1 pickup,
+throw and detonation without granted ammunition or disabled enemies, including
+exact recorded-input and checkpoint continuation. It is native consistency,
+not an original-game, full-campaign or Internet acceptance claim.
+The native HUD now uses the edited English conpane atlas for LIFE, T-ENG,
+weapon/grenade panels, counts and the camera-relative compass. HUD texture packs
+use original logical UV dimensions even when replacements are differently sized.
+Both orientations keep this artwork upright; 3D rendering remains independent.
+This is not complete original-HUD fidelity (all feedback/target animations remain
+under verification). The title counters sample after presentation; final log
+rates exclude shutdown/resource teardown instead of counting it as play time.
+
+Extract everything. Run lost-planet-windows.exe, select Game Start, choose an
+area, then select a mission thumbnail and Start mission. The selector uses original
+logo/area/mission images and
+translated briefing records, with fluid wrapping rather than fixed phone rows.
+It displays each profile's mission ranks; saved best-score records are preserved.
+Original translated success/failure debriefs are shown after a mission. Advanced opens the asset
+and diagnostics panel. F1/Escape/Select resumes/closes it.
+Results offer Continue to the next mission. Availability/ranks follow the
+imported save and native progression. Settings includes separate mission/rank
+overrides and cheats for testing; these never edit the original scratchpad.
+No JVM, OpenDoJa, phone SDK or installed compiler is needed at runtime.
+The bundled Go server is required only when hosting online/local two-client play.
+An automatically launched server belongs to its host application and stops even
+if that application crashes. A separately started server remains independent;
+use Stop Server in Settings or close its console when finished.
+
+Default action controls (select keyboard/controller and Type A/B in Settings):
+  WASD or arrows: screen-relative move/strafe
+  Q/E: turn player and following camera
+  Controller left stick: analog movement (20% dead zone)
+  Controller right stick horizontally: turn
+  Space / Cross / R2: attack (face an enemy; red circle indicates aim assist)
+  Space / Cross / R2 near an inactive Data Post: activate/inspect instead
+  R / Square: reload (also reloads automatically when the magazine empties)
+  F / Circle: pick up weapons/ammo; if full, drop the replaced weapon
+              without a nearby pickup: mount a nearby suit, otherwise swap slots
+              while mounted: exit (suit health/T-ENG/ammo are retained)
+  G / R1: throw grenade
+          while mounted: fire the left missile arm; Attack fires the right
+  V / L1: anchor; I/K or right-stick vertical: aim pitch
+  T / Triangle: quick turn
+  Enter / Start: confirm dialogue/results (Space/Cross also confirm)
+  F1 / Escape / Select: open/close development settings
+  Settings: Restart Mission 1, Show player model, Return to asset viewer
+  Close window or Settings > Exit: quit
+Focus loss and controller disconnection clear held actions. Settings/focus loss
+pause OFFLINE gameplay; an online host keeps simulating the shared world.
+Short taps and overlapping Cross/R2 presses are buffered. Type A/B also maps
+all original phone number keys; remapping includes per-controller profiles.
+
+Please test:
+1. Compare the map/landmarks with the original phone game. The camera now
+   preserves the original horizontal handedness instead of mirroring the map.
+   Verify right strafe and right turn still move/turn right. HUD text and texture
+   UVs have not been flipped. The previous building-triangle fix remains.
+2. Shoot the four spiders. Each starts at 500 HP; six machine-gun hits kill one.
+   Check aiming, walking while firing, reloads, death animation and T-ENG drops.
+3. Approach a spider without firing: walking contact now does its original
+   200 damage, attack contact 400, respecting hurt invulnerability. Compare
+   aggression with the original; exact movement/hitbox parity is still pending.
+   Also test grenade pickup/throw, regeneration and failure.
+4. Defeat all four. Confirm the final dialogue, then OK on Mission Complete.
+   It must return to the menu. Test Retry and the failed-mission OK path too.
+5. Repeat with a controller, short taps, held buttons, focus changes, and
+   portrait/landscape at 30/60/Uncapped. Report the profile and engine.log.
+6. Try leaving the mission area. Its original type-6 circular boundary now
+   blocks escape and shows "Don't go recklessly charging ahead!..." from the
+   translated mission script. Confirm it, move back, then try leaving again.
+7. Fire a few rounds, then reload while walking forward/backward or strafing.
+   The legs must keep walking while the arms/weapon reload. Stop and resume
+   movement mid-reload: the upper action must not restart. Check the waist
+   stays joined, the weapon follows the hands, and firing resumes afterward.
+   Repeat with automatic reload, keyboard/controller and both orientations.
+8. Check the original animated snowfall and its 3-second loop. Footstep snow
+   appears only where the separate MDT snow-block flag is enabled; it is not
+   forced onto missions that originally disabled it.
+   In development settings, toggle Falling snow to compare. Weather must pause
+   with the game, follow camera rotation, respect terrain depth, and never
+   show black texture rectangles. Footstep snow uses the separate mission flag.
+9. Shoot terrain/enemies and throw grenades: original atlas art now replaces
+   the old projectile, impact and explosion markers. Check transparency/depth.
+   Grenade pickups and T-ENG drops also use original textured world sprites.
+10. Mission 2: find and activate all three Data Posts. Radar shows nearby red
+   enemies and yellow/green inactive/active posts within the original 3072-unit
+   range; it is a functional native HUD, not the final original HUD artwork.
+   Press Attack/Inspect nearby to kneel, begin raising the post, then stand.
+   Movement/fire are blocked during the interaction; damage interrupts it.
+   The post keeps rising after the player stands and gives 200 T-ENG once.
+   Complete posts in different orders. Killing enemies alone must NOT clear
+   this mission. Test completion/failure, OK, retry and per-profile results.
+
+Revision 36 changes:
+- Machine-gun projectiles no longer draw T-ENG pickup sprites. The original
+  game intentionally hides its ordinary bullets; hit effects remain visible.
+- Data Posts use a short, collision-checked approach/turn instead of teleporting
+  the player/camera. Kneeling and raising start after that 300 ms approach.
+- Grenade throws use original action 22, releasing at 400 ms; walking retains
+  lower-body movement while the upper body throws.
+- Mission 3: destroy generators and their spiders. Generator child slots are
+  recycled at the source cycle/offset, and destroying the generator stops it.
+- Mission 4: approach the Chryatis, defeat it, then reach the exit. The original
+  warning/exit enable chain and delayed death-to-result flow are implemented.
+  Boss collision is still approximate; exact animated weak-point/claw volumes,
+  slope alignment, generator surface orientation and emergence need more work.
+These are batch development milestones, not requests to stop after each mission
+for a mandatory playtest. Automated fixtures do not establish full route parity.
+
+Current development changes:
+- All four gun types can be picked up, equipped, swapped and dropped. Same-type
+  ammo merges; two slots retain independent ammunition. Equipped/stowed gun
+  meshes and original ground-pickup atlas images replace green markers.
+- Energy Gun fires on release, consumes T-ENG and supports a charged explosion.
+  Plasma uses T-ENG without consuming bullets; missile impacts have blast damage.
+- Vital Suits have separate health/T-ENG and two five-missile arms; entry events,
+  exit, heat depletion, pilot incapacitation and spider ramming are implemented.
+  Their shared firing action lasts 1.1 seconds; each arm retains its own ammo.
+  Destroyed/exhausted suits retain their final wreck pose and cannot be mounted.
+- Original heat, timer, vehicle-entry/depletion and enemy/object script triggers
+  execute; all 36 forced script probes complete. No on-foot 1,000 T-ENG cap:
+  mission 4-4 needs more than 1,000. Wave clears wait for the original quiet gap.
+- Gravity/landing and anchor attachment/pull are available. Anchor ledge recovery
+  and exact phone collision/state parity are not yet acceptance-tested.
+- Worms, soldiers, Queen and enemy suits use their original art/actions with
+  development AI. These handlers still approximate source paths/attack volumes,
+  Queen phases/weak points, suit movement and some original animation events.
+  Original-JAR oracles now verify 19,200 soldier and 11,700 worm decisions.
+  Worms preserve source fixed headings, return/stroll/attack gates and walk poses;
+  full original movement/render capture comparisons remain pending.
+
+The simulation runs at 30 Hz, with the original walking pace of 800 world
+units/second (650 backwards). 30/60/Uncapped presentation does not change speed.
+Skeletal animation uses original 10 Hz action data with interpolated poses.
+The separate lower/upper player meshes and gun now share a layered pose:
+locomotion controls the root/pelvis/legs; reload controls the bone-2 upper
+subtree. This removes sliding reload legs without separating the waist or
+weapon attachment. Magazine refill, reload duration and movement are unchanged.
+Weapon cadence and resource depletion retain original elapsed-time rates.
+This is not yet a port of every original gameplay state/animation event.
+The camera follows the player and shortens its distance at terrain/walls.
+There is no added free-jump action. Gravity and anchor-assisted jumping operate;
+full ceiling/ledge/collision fidelity remains under verification.
+
+Scene geometry renders directly at selected output resolution through OpenGL
+3.3. Material slots use original logical texture dimensions, not replacement
+image dimensions. No mipmaps or normal gameplay framebuffer readback are used.
+Output-relative 1x/2x/3x/4x rendering, 0/2x/4x/8x MSAA, GPU allocation fallback,
+Lanczos2/sharpening and separate HUD filtering are implemented. Functional native
+HUD/settings exist; full original layout and ranking parity remain under review.
+Spider wall/ceiling/path behavior and exact collision-box parity remain open.
+Weapon pickups use original atlas sprites. T-ENG drops have recovered motion,
+ground collision, collection and expiry. World effects reuse original atlas UVs,
+timings and sizes with half/additive blending; remaining effect parity is open.
+This package does not claim full renderer/game acceptance.
+
+Audio is predecoded PCM16 stereo at 32 kHz and mixed at 48 kHz. Sound effects
+stop naturally or at their recovered playback limit; music uses exported loop
+bounds instead of repeatedly decoding on the game thread. Full audio-event
+parity and manual listening/loop-seam checks still require testing.
+
+Other tools: original model/English texture viewer, UTF-8 text resource viewer,
+converted audio playback, controller rumble test, independent Player1/Player2
+profile imports, portrait/landscape framing, custom/preset sizes and 15-second
+display rollback. Full original menu/HUD layout/transition parity remains pending.
+
+Launch arguments:
+  --mission1             Open exploration directly
+  --mission2             Open the Data Post mission directly
+  --mission3             Open the generator mission directly
+  --mission4             Open the first Chryatis mission directly
+  --mission=8-6          Open any chapter-stage (36 total campaign missions)
+  --menu-chapter=8       Start the campaign selector on Chapter 8
+  --profile=Player1      Default (or Player2 for independent settings)
+  --fps=30               Or 60 / uncapped
+  --no-vsync             Disable VSync separately from the frame cap
+  --orientation=portrait Or landscape-left / landscape-right
+  --resolution=480x854   Any supported positive custom dimensions
+  --smoke                Exit after 120 presented frames; do not save settings
+  --scene-smoke          Scripted walking + short rendering check
+  --combat-smoke         Automated real Mission 1 combat replay and results
+  --geometry-check       Reproducible building-facade regression view
+  --boundary-check       Walkable boundary warning + rendering regression
+  --reload-check         Walk/stop/resume during reload + rendering regression
+  --weather-check        Static original snow/reference pixel comparison
+  --no-snow              Disable falling snow for comparison
+  --effects-check        Exercise the recovered world sprite atlas effects
+  --mission2-smoke       Data Post fixture (teleports; enemy damage disabled)
+  --chapter-smoke        Mission 3/4 script fixture (explicit damage/teleports)
+  --grenade-check        Original grenade action and delayed release fixture
+  --equipment-check      Collect/equip an actual Mission 3 weapon through input
+  --vehicle-check        Enter/drive/fire an actual Mission 2-3 Vital Suit
+  --audio-smoke          Enable audio during a smoke test
+  --silent               Disable automatic game audio
+  --capture-results      Export the result window instead of frame 61
+  --smoke-duration=5     Extend smoke test to at least five seconds
+  --validate-assets      Upload all models/textures; check animation matrices
+  --data=<directory>     Alternate profile/log root for isolated tests
+  --capture=<file.bmp>   Export ONE diagnostic frame (frame 61); optional only
+
+Settings/logs: %APPDATA%\LostPlanetSH\windows\Player1 (or Player2).
+Original saves are imported as separate backups and are never overwritten.
+Successful prototype runs save campaign-v1.json in the selected Windows
+profile. They do not overwrite original SP data, imported ranks or rankings.
+Switching profile tabs returns to the menu instead of transferring an ongoing
+mission into the other profile.
+build.json identifies the milestone and source revision. Packaging retains a
+revision-named ZIP alongside the latest Internal-Test.zip.
+asset-verification.txt
+records full decoding of all 37 MDT files and eight ELV collision worlds,
+bind-pose comparisons, interpolated animations, audio lengths/loop ranges,
+and native movement tests. campaign-verification.txt records complete Mission
+1 replays at different display rates. runtime-verification.txt includes GPU
+combat/results checks and a dummy-device audio-loop test, not a listening test.
+Mission 2 objective tests cover every activation order, flag branching and
+per-mission saves. Its GPU fixture positions the player near each post and
+disables enemy damage; it does NOT validate normal traversal/combat balance.
+The complete Mission 2 route with enemies and all portraits/HUD elements
+remains unverified by that fixture. chapter-verification.txt covers generator
+slot reuse/destruction and both later Chapter 1 objective/result event chains.
+Boss/generator GPU fixtures also isolate scripts instead of normal combat.
+equipment-verification.txt covers all 69 actual campaign pickup records and
+five usable suits in isolated fixtures. GPU checks also exercise the original
+weapon pickup through buffered input and mount/drive/fire a Vital Suit.
+collision-verification.txt validates every original mantis/Queen authored
+hit-track action. This does not establish visual hit-volume parity.
+Result score/rank uses original factors and strict thresholds; best results
+persist in campaign-v1.json. Full gameplay/scoring parity remains unverified.
+Soldier fire timing and historical aiming, plus the two enemy suits' runtime
+weapon overrides and independent arm gates, are checked across display rates.
+The native selector/debriefs reuse the translated TXT catalogs without editing
+them. Japanese-capable Windows fonts and catalog-derived glyph ranges are used
+before the Latin-only fallback; the selected font is recorded in engine.log.
+Weather checks compare fixed snow-on/off frames
+to verify additive blending never paints a dark rectangle over the world.
+campaign-audit.txt records forced script probes for every mission: teleporting,
+forced hits/resources and pre-marked suit entry deliberately bypass normal play.
+world-verification.json, when hash-matched, records short load/render/simulation
+checks, not completed routes. Neither report makes this a finished port.
+
+Native multiplayer (do not mix with Java/OpenDoJa clients)
+-------------------------------------------------------
+LOCAL: open Settings / Advanced and click Test Local Co-op or Test Local Versus.
+This launches the SAME application twice with independent Player1/Player2
+configurations, IDs, saves and logs. It starts a loopback-only server with UPnP
+disabled. After both connect, Player1 selects a mission or starts Points Duel.
+Neither client pauses merely because the other window has focus.
+For a local Versus rematch, let the timer finish and leave Player2 on the
+results screen. On Player1 select Rematch; both clients load the new round.
+After the second timer ends, OK returns both profiles to Online Play. Each
+profile should show two results in local match history.
+
+INTERNET (acceptance deferred until remaining port work is complete):
+1. Both testers extract the SAME ZIP. Engine and gameplay hashes must match.
+2. Host opens Settings, enables UPnP (not local-only), then Host co-op or
+   Host Points Duel. Host client uses 127.0.0.1:27020 automatically.
+3. Read Show local server status for LAN/external address and mapping status.
+4. Guest enters host's external IP:27020 and chooses the SAME Join mode.
+5. Host selects the shared mission / starts Points Duel after connection.
+Allow the bundled lpsh-server.exe through Windows Firewall on trusted networks.
+If UPnP fails, forward TCP 27020 to the host's displayed LAN IPv4 address.
+Do NOT forward management port 27021. CGNAT requires a public IPv4 address or
+router/ISP configuration change; this build has no relay fallback.
+Loopback tests do not establish Internet/UPnP/router compatibility.
+
+Co-op: the host owns the shared simulation. Guest-only hits can kill enemies
+and advance objectives. Pickups/resources are independent. Swap/Pick Up ONCE
+near a downed partner: kneel/stand, full health, 300 T-ENG, no revival cost.
+There is no bleed-out or automatic respawn. Both down fails; one alive can win.
+Area triggers wait five seconds for a distant partner, then transfer the partner
+or downed body without reviving them. Scripted mandatory single suits get a
+second native instance. Friendly Fire defaults off.
+Checkpoints preserve downed state; Rehost saved co-op checkpoint restores the
+current compatible build's checkpoint. Seamless reconnect is not yet complete.
+Old checkpoint schemas/builds are retained but cannot be resumed by a different
+engine build. Co-op records do not overwrite single-player ranks.
+Current checkpoint/state schema is 16. Scripted ordinary enemy reinforcements
+remain reserved until every living player is more than 1400 units from their
+spawn, following the original admission rule. Reserved actors still prevent an
+"all enemies defeated" objective from completing; move away to let them emerge.
+
+Points Duel / CPU Training uses the original shared arena, a 90-second timer,
+Data Post ownership, combos, death/respawn, result/draw/rematch and local history.
+CPU/guard fidelity still needs original-game comparison. Stop local server in
+Settings shuts the companion down; closing a host stops a server it started.
+An externally started server is intentionally not stopped on client exit.
+Local-pair buttons use the selected TCP port (management is the following port).
+Stop an owned server before changing its ports; status/stop follow the selected
+port for an externally started server.
+
+Vital Suit damage now plays the original directional hurt animations. A destroyed
+suit plays its death animation, then downs its pilot instead of ejecting a healthy
+pilot. In co-op a surviving partner can revive that pilot normally.
+
+Diagnostics and localization
+----------------------------
+engine.log records startup/GPU/render-target information and caught errors.
+engine.events.log (or engine-<session>.events.log) records unhandled exception
+code/module offset and stalls over ten seconds, including the subsystem and
+recovery. No memory dumps, player IDs or network addresses are collected there.
+The watchdog diagnoses a hang; it does not terminate or recover the process.
+Launch --safe-mode for default display/zero MSAA without overwriting config.
+
+Native UI: edit native-engine/locales/en-US.po in the source workspace. Building
+generates native-engine/build/native-ui.pot and assets/native-ui.json. Messages
+use msgctxt "native-ui"; keep printf arguments and ## widget IDs unchanged.
+Empty/fuzzy/missing entries fall back to English. Native text permits UTF-8.
+Recovered game translation remains Localization/en-US.po plus Edited resources;
+Translate.bat and Repack.bat opendoja/native/windows en-US retain their roles.
+Windows-only game text overrides can use native-engine/locales/game-en-US.po,
+with the same TXT-line / MDT-event keys as the shared catalog. These overrides
+are applied after it and are never read by the CP932 preservation repacker.
+Native builds emit assets/native-game-translations.json; MDT padding is removed
+only from displayed native text. Original/editable resources are not overwritten.
+To edit game dialogue, open Translate.bat en-US and find the current text, or
+edit that entry's msgstr in Localization/en-US.po. Keep msgctxt and msgid
+unchanged. For Area Select, the English baseline is Edited/lp_area.txt (CP932):
+five content rows per area, with optional empty separators. A space-only row
+counts as one intentional blank. Rebuild with Repack.bat windows en-US after
+editing; the packaged JSON files are generated, not the editable source.
+Repack.bat windows en-US no longer builds/repackages the Java client implicitly.
+Its Java asset converter is build-only; no JVM or OpenDoJa runs with this port.
+Noto Sans CJK JP is bundled with its license, so Japanese rendering does not
+depend on optional Japanese fonts being installed in Windows.
+Chapter names, dynamic HUD counters, co-op prompts and weapon labels are included
+in the native catalog. The same format-argument validation applies to HUD text.
+Builds verify actual glyph coverage for all currently used TXT/MDT characters.
+Packaging also verifies hashes and launches a clean extraction of the ZIP using
+its bundled assets. This does not substitute for full campaign acceptance.

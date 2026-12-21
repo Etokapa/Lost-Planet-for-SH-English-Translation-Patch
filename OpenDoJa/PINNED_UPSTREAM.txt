@@ -1,0 +1,4 @@
+Repository: https://github.com/GrenderG/openDoJa.git
+Tag: v0.2.5
+Commit: ed0fc3e72b28dbe8342e83dd6f0f26738bf21879
+Local patch branch: lpsh-preservation

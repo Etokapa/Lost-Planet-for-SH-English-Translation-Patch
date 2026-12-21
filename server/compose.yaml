@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: lostplanet
+      POSTGRES_USER: lostplanet
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - rankings:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lostplanet"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  server:
+    build: .
+    environment:
+      DATABASE_URL: postgres://lostplanet:${POSTGRES_PASSWORD}@postgres:5432/lostplanet
+      LPSH_TICKET_SECRET: ${LPSH_TICKET_SECRET:?set LPSH_TICKET_SECRET}
+      LPSH_LISTEN: :8080
+      LPSH_GAME_LISTEN: :27020
+      LPSH_MANAGEMENT_LISTEN: :27021
+      LPSH_UPNP: "false"
+    ports:
+      - "27020:27020/tcp"
+      - "127.0.0.1:27021:27021/tcp"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.10-alpine
+    environment:
+      LPSH_DOMAIN: ${LPSH_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  rankings:
+  caddy_data:
+  caddy_config:

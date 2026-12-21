@@ -1,0 +1,41 @@
+Lost Planet SH — Native Internal Test Build
+===========================================
+
+Extract the entire ZIP before running the game. Do not run the executable from
+inside the ZIP. No separate Java, OpenDoJa, Star SDK, or server installation is
+required. Both players must use the same internal test build.
+This is the playable Java/OpenDoJa compatibility release. Gameplay retains its
+original roughly 10 Hz timing; desktop input is buffered independently. The
+separate C++ Windows package currently validates assets and engine systems.
+
+LOCAL TWO-PLAYER TEST
+---------------------
+1. Run "Lost Planet SH\Lost Planet SH.exe".
+2. Click "Launch Local Versus" or "Launch Local Co-op".
+3. In both game windows choose Online Play, then POINTS DUEL for Versus or
+   CO-OP CAMPAIGN and the same mission for co-op.
+
+INTERNET HOST
+-------------
+1. On Player 1's Online tab, click Host Versus or Host Co-op.
+2. Accept the Windows Firewall Private-network prompt.
+3. Click Start / Monitor Local Server and send the displayed external IP:27020
+   to Player 2.
+4. If UPnP is unavailable, forward TCP 27020 to the displayed LAN address.
+
+INTERNET CLIENT
+---------------
+1. On Player 2's Online tab, enter the host's IP:27020.
+2. Click Join Versus or Join Co-op.
+3. Select the matching in-game mode after the host is waiting.
+
+CO-OP REVIVAL
+-------------
+Stand near a downed partner and press Swap/Pickup once. The partner returns at
+full health with 300 T-ENG. The reviver pays no T-ENG penalty.
+
+SERVER AND DIAGNOSTICS
+----------------------
+Use Online > Stop Local Server when testing is finished. Native logs are saved
+under %APPDATA%\LostPlanetSH\logs. If probable CGNAT is reported, direct hosting
+requires a public IPv4 address or an ISP/router configuration change.
